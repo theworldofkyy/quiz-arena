@@ -334,6 +334,7 @@ export class GameRoom {
           players: room.players.map(p => ({
             name: p.name,
             avatar: p.avatar,
+            frozen: Number.isInteger(p.frozenUntil)&&p.frozenUntil>=index,
             score: p.score,
             answered: p.answered === index
           })).sort((a, b) => b.score - a.score)
