@@ -103,11 +103,11 @@ a { color: #19734c; }
     <h2>💰 Point Heist</h2>
     <p>Choose a quiz and compete for points!</p>
     <button id="soloButton" class="blue">🤖 Solo vs AI</button>
-    <button id="hostButton"> 🎮 Create Game</button>
+    
   </section>
 
   <section id="soloSetup" class="panel">
-<h2>🤖 Solo vs AI — Quiz Arena</h2>
+<h2 id="setupTitle">Choose your quiz</h2>
 <p><label>Language <select id="quizLanguage"><option value="english">English</option><option value="movies">🎬 Movie World</option></select></label></p>
 <div id="englishSettings" hidden>
 <p><label>Match length <select id="quizLength"><option value="20">20 questions</option><option value="30" selected>30 questions</option><option value="50">50 questions</option></select></label></p>
@@ -115,10 +115,10 @@ a { color: #19734c; }
 <p><label>Age Group <select id="quizAge"><option value="4">Ages 4–6</option><option value="7" selected>Ages 7–9</option><option value="10">Ages 10–12</option></select></label></p>
 </div>
 <div id="movieSettings" hidden><p><label>Movie <select id="movieCategory"><option value="all">All movies</option></select></label></p><p><label>Question difficulty <select id="movieLevel"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label></p><p><label>Additional movies <select id="movieExtra" multiple size="4" aria-label="Additional movies"></select></label></p><p><label>Questions <select id="movieLength"><option>10</option><option>20</option><option>30</option><option>50</option><option>120</option><option value="all">Movie Marathon (all available)</option></select></label></p><p id="movieAvailability" aria-live="polite"></p></div>
-<label>AI Difficulty <select id="soloDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+<div id="aiSettings"><label>AI Difficulty <select id="soloDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
 <p><label>Opponents <select id="soloCount"><option>1</option><option>2</option><option>3</option></select></label></p>
-<button id="soloStart">Start Solo Game</button>
-</section>
+<button id="soloStart">Start Solo Game</button></div>
+<button id="hostButton">🎮 Create Multiplayer Game</button></section>
 <section class="panel">
     <h2>🚀 Join a Game</h2>
     <input id="codeInput"
@@ -708,6 +708,6 @@ $("leaveButton").onclick = () => {
   message("");
   showScreen("menu");
 };
-</script>
+</script><script>if(new URLSearchParams(location.search).get("entry")==="host"){document.getElementById("aiSettings").hidden=true;document.getElementById("soloButton").hidden=true;document.getElementById("soloSetup").hidden=false;document.getElementById("setupTitle").textContent="Host a multiplayer game";document.getElementById("joinButton").closest("section").hidden=true;}</script>
 </body>
 </html>
