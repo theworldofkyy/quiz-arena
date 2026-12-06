@@ -166,6 +166,7 @@ export class GameRoom {
         if(!/^[A-Za-z0-9][A-Za-z0-9 _-]{1,19}$/.test(secret)||used.some(n=>String(n).toLowerCase()===secret.toLowerCase()))return reply({error:"Choose a unique nickname of 2–20 letters, numbers, spaces, underscores or hyphens."},400);
         const player = {
           secret,
+          avatar: Number.isInteger(body.avatar)&&body.avatar>=0&&body.avatar<24?body.avatar:0,
           id: crypto.randomUUID(),
           name: "Explorer " + (room.players.length + 1),
           score: 0,
@@ -176,7 +177,7 @@ export class GameRoom {
         room.players.push(player);
         await this.ctx.storage.put("room", room);
 
-        return reply({ player: {id:player.id,name:player.name,score:player.score,answered:player.answered} });
+        return reply({ player: {id:player.id,name:player.name,avatar:player.avatar,score:player.score,answered:player.answered} });
       }
 
       if (path === "/start") {
@@ -317,6 +318,7 @@ export class GameRoom {
           } : null,
           players: room.players.map(p => ({
             name: p.name,
+            avatar: p.avatar,
             score: p.score,
             answered: p.answered === index
           })).sort((a, b) => b.score - a.score)
