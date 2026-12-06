@@ -114,7 +114,7 @@ body.arenaPlaying{overflow:hidden;height:100dvh}body.arenaPlaying main{height:10
 
   <section id="soloSetup" class="panel">
 <h2 id="setupTitle">Choose your quiz</h2>
-<p><label>Language <select id="quizLanguage"><option value="english">English</option><option value="movies">🎬 Movie World</option></select></label></p>
+<p><label>Choose quiz library (Solo vs AI or Multiplayer) <select id="quizLanguage"><option value="english">English</option><option value="movies">🎬 Movie World</option></select></label></p>
 <div id="englishSettings" hidden>
 <p><label>Match length <select id="quizLength"><option value="20">20 questions</option><option value="30" selected>30 questions</option><option value="50">50 questions</option></select></label></p>
 <p><label>Quiz Category <select id="quizCategory"><option value="animals">Animals and Nature</option><option value="colours">Colours and Shapes</option><option value="spelling">English Spelling</option><option value="maths">Fun Mathematics</option><option value="knowledge">General Knowledge</option><option value="science">Science and Space</option><option value="logic">Riddles and Logic</option><option value="mixed">Mixed Knowledge Challenge</option></select></label></p>
@@ -359,7 +359,7 @@ $("soloButton").onclick=()=>{if(busy)return; $("soloSetup").hidden=false; $("sol
     try{questions=selectedQuestions();if(!questions.length)throw new Error("No questions available.");}catch(e){message(e.message);return;}
     const secret=await chooseNickname();if(!secret)return;
     const d=$("soloDifficulty").value;
-    solo={questions,movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 Movie World':$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
+    solo={questions,movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 '+$("movieCategory").selectedOptions[0].textContent:$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
     solo.players[0].secret=secret;solo.players[0].avatar=chosenAvatar;solo.players.slice(1).forEach((p,i)=>p.avatar=(chosenAvatar+i+1)%24);
     solo.players.slice(1).forEach(p=>p.secret=nickname(solo.players.map(t=>t.secret)));
     solo.players.forEach(p=>p.nextSteal=3+Math.floor(Math.random()*2));
@@ -532,7 +532,7 @@ async function refreshRoom(session) {
 
     latestPlayers = data.players;
     if (data.status === "playing") {
-      $("gameTitle").textContent=data.category==="movies"?"🎬 Movie World":"💰 Point Heist";
+      $("gameTitle").textContent=data.category==="movies"?"🎬 "+(data.quizTitle||"Movie World"):"💰 Point Heist";
       showScreen("game");
 
       $("progress").textContent =
@@ -668,7 +668,7 @@ $("joinButton").onclick = () => run(async () => {
 });
 
 $("startButton").onclick = () => run(async () => {
-  await roomApi("start", "POST", { host, category: $("quizLanguage").value==="movies"?"movies":$("quizLanguage").value==="english"?$("quizCategory").value:"tamil", movie:$("movieCategory").value, movies:movieSelection(), length:$("movieLength").value, level:$("movieLevel").value, age: ({"4":"4-6","7":"7-9","10":"10-12"})[$("quizAge").value] });
+  await roomApi("start", "POST", { host, category: $("quizLanguage").value==="movies"?"movies":$("quizLanguage").value==="english"?$("quizCategory").value:"tamil", movie:$("movieCategory").value, movies:movieSelection(), length:$("quizLanguage").value==="movies"?$("movieLength").value:$("quizLength").value, level:$("movieLevel").value, age: ({"4":"4-6","7":"7-9","10":"10-12"})[$("quizAge").value] });
 });
 
 $("nextButton").onclick = () => { if(solo){if(!solo.finished&&solo.ready&&solo.answered&&$("stealChoices").hidden){solo.index++;soloRound();}return;} return run(async () => {
