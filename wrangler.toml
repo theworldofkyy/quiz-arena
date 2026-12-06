@@ -15,3 +15,11 @@ class_name = "QuizRoom"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["QuizRoom"]
+
+[[durable_objects.bindings]]
+name = "ARENA_ROOMS"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["GameRoom"]
