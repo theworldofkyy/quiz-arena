@@ -162,8 +162,8 @@ export class GameRoom {
         }
 
         const used=room.players.map(p=>p.secret);
-        const secret=body.nickname;
-        if(!/^(Sunny|Happy|Cosmic|Swift|Golden|Lucky|Clever|Bright|Magic|Little|Rainbow|Super)(Mango|Panda|Tiger|Koala|Dolphin|Bunny|Otter|Parrot|Turtle|Fox)[0-9]{2}$/.test(secret||"")||used.includes(secret))return reply({error:"Choose a different nickname"},400);
+        const secret=typeof body.nickname==="string"?body.nickname.trim():"";
+        if(!/^[A-Za-z0-9][A-Za-z0-9 _-]{1,19}$/.test(secret)||used.some(n=>String(n).toLowerCase()===secret.toLowerCase()))return reply({error:"Choose a unique nickname of 2–20 letters, numbers, spaces, underscores or hyphens."},400);
         const player = {
           secret,
           id: crypto.randomUUID(),
