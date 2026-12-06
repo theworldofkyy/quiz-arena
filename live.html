@@ -245,6 +245,15 @@ function visualAnswer(el,option,enabled,question){
  const key=String(option).trim().toLowerCase(),q=String(question||"").toLowerCase();
  const sound=/sound|noise|what does.*say/.test(q);
  const extra={red:"🔴",blue:"🔵",green:"🟢",yellow:"🟡",orange:"🟠",purple:"🟣",circle:"⚪",square:"⬜",triangle:"🔺",star:"⭐",sun:"☀️",moon:"🌙",earth:"🌍",water:"💧",fire:"🔥",tree:"🌳",flower:"🌸",book:"📖",pencil:"✏️"};
+ const colors={red:"#ef4444",blue:"#2563eb",green:"#16a34a",yellow:"#facc15",orange:"#f97316",purple:"#9333ea",pink:"#ec4899",brown:"#92400e",black:"#111827",white:"#ffffff",grey:"#9ca3af",gray:"#9ca3af"};
+ const sides={triangle:3,square:4,pentagon:5,hexagon:6,heptagon:7,octagon:8,nonagon:9,decagon:10};
+ let diagram="";
+ if(!sound&&colors[key])diagram='<rect x="12" y="8" width="76" height="54" rx="12" fill="'+colors[key]+'" stroke="#ddd" stroke-width="2"/>';
+ else if(!sound&&sides[key]){const n=sides[key],p=Array.from({length:n},(_,i)=>{const a=2*Math.PI*i/n-Math.PI/2+(n===4?Math.PI/4:0);return (50+29*Math.cos(a)).toFixed(2)+","+(35+29*Math.sin(a)).toFixed(2)}).join(" ");diagram='<polygon points="'+p+'" fill="#73d8ce" stroke="#fff" stroke-width="2"/>';}
+ else if(!sound&&key==="circle")diagram='<circle cx="50" cy="35" r="28" fill="#73d8ce" stroke="#fff" stroke-width="2"/>';
+ else if(!sound&&key==="rectangle")diagram='<rect x="12" y="14" width="76" height="42" fill="#73d8ce" stroke="#fff" stroke-width="2"/>';
+ else if(!sound&&key==="oval")diagram='<ellipse cx="50" cy="35" rx="37" ry="24" fill="#73d8ce" stroke="#fff" stroke-width="2"/>';
+ if(diagram){const wrap=document.createElement("span");wrap.className="movieAnswerIcon arenaOptionArt";wrap.setAttribute("aria-hidden","true");const img=document.createElement("img");img.alt="";img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">'+diagram+'</svg>');wrap.append(img);el.prepend(wrap);return;}
  const emoji=sound?"🔊":visualIcons[key]||extra[key]||({mercury:"🪐",venus:"🪐",mars:"🔴",jupiter:"🪐",saturn:"🪐",uranus:"🔵",neptune:"🔵",pluto:"🪐",ocean:"🌊",river:"🏞️",mountain:"⛰️",desert:"🏜️",forest:"🌳",rain:"🌧️",snow:"❄️",cloud:"☁️",wind:"🌬️",bee:"🐝",butterfly:"🦋",snake:"🐍",crocodile:"🐊",whale:"🐋",dolphin:"🐬",penguin:"🐧",eagle:"🦅",giraffe:"🦒",zebra:"🦓",kangaroo:"🦘",octopus:"🐙",spider:"🕷️",ant:"🐜",orange:"🍊",grape:"🍇",strawberry:"🍓",pineapple:"🍍",carrot:"🥕",potato:"🥔",bread:"🍞",milk:"🥛",egg:"🥚",cheese:"🧀",guitar:"🎸",piano:"🎹",drum:"🥁",violin:"🎻",canada:"🇨🇦",india:"🇮🇳",france:"🇫🇷",japan:"🇯🇵",china:"🇨🇳",australia:"🇦🇺",brazil:"🇧🇷",italy:"🇮🇹",egypt:"🇪🇬"})[key];
  const icon=document.createElement("span");icon.className="movieAnswerIcon arenaOptionArt";icon.setAttribute("aria-hidden","true");
  if(emoji){icon.textContent=emoji;}else{
