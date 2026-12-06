@@ -97,7 +97,7 @@ a { color: #19734c; }
 #menu .panel{background:linear-gradient(145deg,#28204b,#171b38);color:#f7f4ff;border:1px solid #9274e899;box-shadow:0 12px 36px #08051d88,inset 0 1px #ffffff20}#menu h2{color:#f4eaff;margin:8px 0 18px;font-size:clamp(24px,5vw,32px);text-shadow:0 0 20px #a875ff66}#menu p{color:#d8cff5}#soloSetup label{display:flex;flex-direction:column;gap:8px;text-align:left;font-weight:700;font-size:14px;letter-spacing:.4px;color:#d8c9ff}#soloSetup select{width:100%;min-width:0;max-width:100%;min-height:48px;padding:12px;background:#15152f;color:#fff;border:1px solid #8871d7;border-radius:12px;font-size:16px;font-family:inherit}#soloSetup p{margin:14px 0}#soloSetup select[multiple]{min-height:110px}#soloButton,#joinButton{background:linear-gradient(135deg,#2563eb,#4931b8)}#soloStart{background:linear-gradient(135deg,#147b61,#17684d);border:1px solid #64e5ba88}#hostButton{background:linear-gradient(135deg,#8044ef,#4e2cb9);border:1px solid #bc9aff88}#menu button{min-height:54px;font-size:17px}#codeInput{background:#15152f;color:#ffe38a;border:1px solid #8871d7}#codeInput::placeholder{color:#a99cc8}#menu .panel:first-child{position:relative;overflow:hidden}#menu .panel:first-child:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#54eac2,#a875ff,#ffe38a)}#menu .panel:first-child h2{font-size:34px}#menu .panel:first-child p{font-size:15px}#movieAvailability{font-size:13px}#menu select option{background:#15152f;color:white}
 </style><style>.nicknameDialog{width:min(92vw,420px);background:linear-gradient(145deg,#28204b,#171b38);color:#fff;border:1px solid #a875ff;border-radius:24px;padding:24px;box-shadow:0 0 40px #7843e988}.nicknameDialog::backdrop{background:#08051dcc}.nicknameDialog h2{color:#e5ceff}.nicknameDialog p{color:#d4c8f5}.nicknameDialog label{display:block;text-align:left;margin-bottom:8px}.nicknameDialog input{letter-spacing:normal;font-size:18px;margin-bottom:12px}.nicknameDialog button[data-cancel]{background:#34304f}.nicknameDialog button[type=submit]{background:#147b61}</style><style>.nicknameDialog{max-height:88dvh;overflow:auto}.avatarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.avatarGrid .avatarTile{min-width:0;padding:5px;margin:0;background:#17152e;border:2px solid #625397;box-shadow:none;font-size:12px}.avatarTile svg{display:block;width:100%;height:auto}.avatarTile[aria-pressed=true]{border-color:#67ffce;box-shadow:0 0 12px #67ffce88}.avatarTile span{display:block;padding:4px 0}.rankAvatar{display:inline-block;width:42px;height:42px;vertical-align:middle;margin-right:9px}.rankAvatar svg{width:100%;height:100%}</style><style id="arena-portrait">
 body.arenaPlaying{overflow:hidden;height:100dvh}body.arenaPlaying main{height:100dvh;max-width: min(100%, 600px);display:flex;flex-direction:column;gap:5px;padding:6px 10px;overflow:hidden}body.arenaPlaying main>a,body.arenaPlaying main>h1,body.arenaPlaying main>p:not(#message){display:none}body.arenaPlaying #arenaMute{order:5;align-self:flex-start;padding:4px 9px;font-size:11px}body.arenaPlaying #leaderboard{order:0;flex:none;margin:0;padding:5px 7px}body.arenaPlaying #leaderboard h2{font-size:12px;margin:0 0 3px}body.arenaPlaying #rankings{display:flex;gap:5px;overflow-x:auto}body.arenaPlaying #rankings .player{flex:1 0 95px;min-width:0;margin:0;padding:4px;font-size:11px;text-align:center;line-height:1.2}body.arenaPlaying .rankAvatar{display:block;width:26px;height:26px;margin:0 auto 2px}body.arenaPlaying #game{order:1;flex:1;min-height:0;margin:0;padding:8px;gap:4px;overflow:auto;justify-content:flex-start}body.arenaPlaying #gameTitle{font-size:12px}body.arenaPlaying #myScore{font-size:18px;padding:5px;margin:0}body.arenaPlaying #progress{font-size:11px;margin:2px 0}body.arenaPlaying #question{font-size:clamp(15px,3.8vw,23px);padding:8px;flex:none}body.arenaPlaying #answers{gap:5px;flex:1;min-height:0;grid-auto-rows:minmax(44px,1fr)}body.arenaPlaying #answers .answer,body.arenaPlaying #answers .player{min-height:44px;padding:7px;margin:0;font-size:clamp(13px,3.4vw,19px);line-height:1.15}body.arenaPlaying #feedback{font-size:14px;min-height:0;margin:2px 0}body.arenaPlaying #answeredCount{font-size:11px;margin:2px 0}body.arenaPlaying #nextButton{padding:9px;margin:0;font-size:15px}body.arenaPlaying #stealChoices{padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1;min-height:0;align-content:center}body.arenaPlaying #stealChoices>h3,body.arenaPlaying #stealChoices>p{grid-column:1/-1;font-size:13px;margin:0 0 3px}body.arenaPlaying #stealChoices button{font-size:13px;padding:8px 4px;margin:0;overflow-wrap:anywhere}body.arenaPlaying #game:has(#stealChoices:not([hidden])) #answers,body.arenaPlaying #game:has(#stealChoices:not([hidden])) #question{display:none}body.arenaPlaying #leaveButton{order:4;flex:none;align-self:flex-end;width:auto;padding:5px 12px;margin:0;font-size:12px}body.arenaPlaying #message{order:3;flex:none;font-size:11px;margin:0;overflow-wrap:anywhere}body.arenaPlaying #message:empty{display:none}body.arenaPlaying #arenaMute{position:absolute;bottom:6px;left:10px}body.arenaPlaying #leaveButton{min-height:30px}body.arenaPlaying #game::-webkit-scrollbar{width:3px}
-</style></head>
+</style><style>#stealChoices .vaultCard{background:linear-gradient(145deg,#7846bd,#30205e);border:1px solid #e8baff;min-height:58px;color:#fff}#stealChoices .vaultCard:last-child{grid-column:1/-1}</style></head>
 <body>
 <main>
 <a href="/">← Quiz Arena</a>
@@ -249,6 +249,11 @@ const soloQuestions = [
 ["What is rain in Tamil?",["காற்று","மழை","பூனை","நாய்"],1],
 ["What is wind in Tamil?",["நாய்","பூனை","காற்று","பால்"],2]
 ];
+const powerLabels={double:"⚡ Double Points",shield:"🛡️ Shield",diamond:"💎 Diamond Boost",swap:"🔄 Score Swap",hack:"💻 Mystery Hack",freeze:"🧊 Freeze",magnet:"🧲 Point Magnet",mega:"🚀 Mega Boost",chance:"❤️ Second Chance",jackpot:"👑 Jackpot"};
+function vaultCards(){return Object.keys(powerLabels).sort(()=>Math.random()-.5).slice(0,3);}
+function applyPower(p,players,power,index){const t=players.filter(t=>t!==p&&t.score>0&&!t.shield).sort((a,b)=>b.score-a.score)[0];const add=n=>p.score=Math.min(1e12,p.score+Math.floor(n));switch(power){case "double":p.mult=2;break;case "mega":p.mult=3;break;case "shield":p.shield=true;break;case "diamond":add(p.score*.25);break;case "jackpot":add(p.score*.5);break;case "chance":p.chance=true;break;case "swap":if(t)[p.score,t.score]=[t.score,p.score];break;case "freeze":if(t)t.frozenUntil=index+2;break;case "magnet":for(const other of players.filter(t=>t!==p))transferPoints(p,other,.1);break;}}
+function streakAward(p,correct){p.streak=correct?(p.streak||0)+1:0;}
+function drawVault(panel,choose,disabled=false){panel.hidden=false;const h=document.createElement("h3");h.textContent="🔓 MYSTERY VAULT — Choose one";panel.append(h);for(let i=0;i<3;i++){const b=document.createElement("button");b.className="vaultCard";b.textContent="🔒 Vault "+(i+1);b.disabled=disabled;b.onclick=()=>choose(i);panel.append(b);}}
 function awardPoints(p,index){
   let earned=1000;
   if(index>=6){
@@ -261,11 +266,12 @@ function awardPoints(p,index){
     else if(roll<0.135)earned+=p.score*2;
     else if(roll<0.17)earned+=p.score;
   }
+  earned=Math.floor(earned*(p.mult||1)*((p.streak||0)>=15?3:(p.streak||0)>=10?2:(p.streak||0)>=5?1.5:(p.streak||0)>=3?1.25:1));p.mult=1;
   earned=Math.min(earned,Math.max(0,1000000000000-p.score));
   p.score+=earned;return earned;
 }
 function stealRate(){const r=Math.random();return r<0.65?0.1:r<0.95?0.25:0.5;}
-function transferPoints(p,t,rate){const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
+function transferPoints(p,t,rate){if(t.shield){t.shield=false;return 0;}const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
 function firstSteal(total){const earliest=Math.min(6,Math.max(2,Math.floor(total*0.5)));const latest=Math.max(earliest,Math.min(10,total-1,Math.floor(total*0.75)));return earliest+Math.floor(Math.random()*(latest-earliest+1));}
 function unlockSteal(p,index,total){
   if(index<p.nextSteal || (index<total-1 && Math.random()>=0.45))return false;
@@ -284,7 +290,7 @@ function soloRound(){
   if(s.index>0&&s.index%s.questions.length===0){if(s.movieMode){finishSolo(s);return;}s.questions=shuffled(s.questions);}
   const q=s.questions[s.index%s.questions.length];
   $("gameTitle").textContent=s.title;
-  s.botNotice="";s.hack=null;s.answered=false;s.claimed=false;s.ready=false;s.canSteal=false;
+  s.botNotice="";s.hack=null;s.vault=null;s.answered=false;s.claimed=false;s.ready=false;s.canSteal=false;
   showScreen("game");
   tickSolo(s);
   $("question").textContent=q[0];
@@ -298,9 +304,9 @@ function soloRound(){
     const b=document.createElement("button");b.className="answer";b.textContent=option;
     b.onclick=()=>{
       if(solo!==s||s.finished||s.answered)return;
-      s.answered=true;s.correct=i===q[2];
+      s.correct=i===q[2];if(!s.correct&&s.players[0].chance){s.players[0].chance=false;b.disabled=true;$("feedback").textContent="Second Chance! Try again.";return;}s.answered=true;streakAward(s.players[0],s.correct);
       let earned=0;if(s.correct){earned=awardPoints(s.players[0],s.index); }
-      $("feedback").textContent=s.correct?"Correct! +"+earned.toLocaleString()+" points":"Keep trying!";
+      $("feedback").textContent=s.correct?"Correct! +"+earned.toLocaleString()+" points"+(s.players[0].streak>=3?" • 🔥 "+s.players[0].streak+" streak":""):"Keep trying!";
       document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
       soloRank();soloReward();
     };
@@ -315,7 +321,7 @@ function soloRound(){
       if(Math.random()<s.accuracy){
         awardPoints(p,s.index);
         const targets=s.players.filter(t=>t!==p&&t.score>0);
-        if(s.index>=p.nextSteal&&targets.length){p.nextSteal=s.index+2+Math.floor(Math.random()*3);if(Math.random()<0.55){
+        if(s.index>=p.nextSteal&&targets.length&&(p.frozenUntil??-1)<s.index){p.nextSteal=s.index+2+Math.floor(Math.random()*3);if(Math.random()<0.55){
           const t=targets.sort((a,b)=>b.score-a.score)[0];const n=transferPoints(p,t,stealRate());s.botNotice=p.name+" stole "+n.toLocaleString()+" points from "+t.name;
         }}
       }
@@ -328,9 +334,9 @@ function soloRound(){
 function soloReward(){
   const s=solo;if(!s||s.finished||!s.ready||!s.answered)return;
   if(s.botNotice)$("answeredCount").textContent=s.botNotice;
-  if(s.correct&&!s.claimed&&!s.hack&&s.index>=s.players[0].nextSteal&&s.players.slice(1).some(p=>p.score>0)){s.canSteal=true;s.rate=stealRate();s.players[0].nextSteal=s.index+2+Math.floor(Math.random()*3);}
+  if(s.correct&&!s.claimed&&!s.hack&&!s.vault&&s.index>=s.players[0].nextSteal){s.vault=vaultCards();s.players[0].nextSteal=s.index+2+Math.floor(Math.random()*3);}
   const panel=$("stealChoices");panel.replaceChildren();
-  if(s.canSteal&&!s.claimed&&!s.hack)s.hack=challenge(s.players,s.players[0]);
+  if(s.vault&&!s.claimed){drawVault(panel,i=>{if(solo!==s||!s.vault||s.claimed)return;const power=s.vault[i];s.vault=null;if(power==="hack"){s.hack=challenge(s.players,s.players[0]);s.rate=stealRate();s.claimed=!s.hack;}else{s.claimed=true;applyPower(s.players[0],s.players,power,s.index);}$("feedback").textContent=powerLabels[power]+" unlocked!";soloRank();soloReward();});$("nextButton").hidden=true;return;}
   panel.hidden=!s.hack||s.claimed;
   if(!panel.hidden){
     const title=document.createElement("h3");title.textContent="Mystery Hack — guess the secret nickname to steal "+Math.round(s.rate*100)+"%";panel.appendChild(title);
@@ -373,7 +379,7 @@ let timer = null;
 let generation = 0;
 let score = 0;
 let stealIndex = -1;
-let hackOptions=[];
+let hackOptions=[];let vaultIndex=-1;
 let hackRewardLabel="";
 function mysteryRewardLabel(fixed, rate) {
   if (Number.isSafeInteger(fixed) && fixed > 0) return "up to " + fixed.toLocaleString() + " points";
@@ -457,6 +463,7 @@ function renderPlayers(container, players, ranked) {
 function renderSteal() {
   const panel = $("stealChoices");
   panel.replaceChildren();
+  if(!host&&vaultIndex===questionIndex&&vaultIndex>=0){drawVault(panel,i=>run(async()=>{const index=questionIndex;const data=await roomApi("power","POST",{playerId,questionIndex:index,choice:i});if(questionIndex!==index)return;vaultIndex=-1;score=data.score;hackOptions=data.options||[];hackRewardLabel=mysteryRewardLabel(0,data.stealRate);stealIndex=data.canSteal?index:-1;$("feedback").textContent=powerLabels[data.power]+" unlocked!";$("myScore").textContent="Your points: "+score;renderSteal();}),busy);return;}
   panel.hidden = stealIndex !== questionIndex || stealIndex < 0 || !!host;
   if (panel.hidden) return;
   const title = document.createElement("p");
@@ -482,7 +489,7 @@ function renderSteal() {
 }
 
 function enterRoom(newCode) {
-  stealIndex = -1;
+  stealIndex = -1;vaultIndex=-1;
   latestPlayers = [];
   renderSteal();
   code = newCode;
@@ -683,7 +690,9 @@ async function submitAnswer(answer) {
 
     if (questionIndex !== index) return;
 
+    if(data.retry){$("feedback").textContent="Second Chance! Try again.";return;}
     answered = true;
+    vaultIndex=data.vault?index:-1;
     score = data.score;
     hackOptions=data.options||[];
     hackRewardLabel=mysteryRewardLabel(data.stealFixed,data.stealRate);
@@ -691,7 +700,7 @@ async function submitAnswer(answer) {
     renderSteal();
 
     $("feedback").textContent = data.correct
-      ? "🎉 Correct! +"+Number(data.earned||0).toLocaleString()+" points"
+      ? "🎉 Correct! +"+Number(data.earned||0).toLocaleString()+" points"+(data.streak>=3?" • 🔥 "+data.streak+" streak":"")
       : "Keep trying! 🌟";
 
     $("myScore").textContent =
