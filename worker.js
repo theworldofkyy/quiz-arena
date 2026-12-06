@@ -1,9 +1,12 @@
+import { accountApi, ArenaAccount } from "./accounts.js";
+export { ArenaAccount };
 import arena, { GameRoom } from "./arena-multiplayer.js";
 export { GameRoom };
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/account-api/")) return accountApi(request, env);
     if (url.pathname.startsWith("/arena-api/")) return arena.fetch(request, {ROOMS: env.ARENA_ROOMS, ASSETS: env.ASSETS});
 
     if (!url.pathname.startsWith("/api/")) {
