@@ -197,8 +197,8 @@ export class GameRoom {
           return reply({ error: "Wait for players" }, 400);
         }
 
-        room.questions=body.category==="movies"?shuffled(globalThis.KYY_MOVIE_QUESTIONS.filter(q=>{const movies=Array.isArray(body.movies)?body.movies:[body.movie||"all"];return (movies.includes("all")||movies.includes(q.movie))&&(!body.level||body.level==="all"||q.level===body.level);})).slice(0,body.length==="all"?undefined:([10,20,30,50,120].includes(Number(body.length))?Number(body.length):120)).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return {question:q.q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};}):body.category&&body.category!=="tamil"?quizBank(body.category,body.age):QUESTIONS;
-        room.category=body.category;
+        room.questions=body.category==="movies"?shuffled(globalThis.KYY_MOVIE_QUESTIONS.filter(q=>{const movies=Array.isArray(body.movies)?body.movies:[body.movie||"all"];return (movies.includes("all")||movies.includes(q.movie))&&(!body.level||body.level==="all"||q.level===body.level);})).slice(0,body.length==="all"?undefined:([10,20,30,50,120].includes(Number(body.length))?Number(body.length):120)).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return {question:q.q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};}):body.category&&body.category!=="tamil"?shuffled(quizBank(body.category,body.age)).slice(0,[20,30,50].includes(Number(body.length))?Number(body.length):30):QUESTIONS;
+        room.category=body.category;room.quizTitle=body.category==="movies"?(Array.isArray(body.movies)&&body.movies.length>1?"Mixed Movies":String(body.movie||"All movies").slice(0,100)):"";
         if(!room.questions.length)return reply({error:"Unknown quiz"},400);
         room.status = "playing";
         // Movie quizzes retain their question-count format.
@@ -324,6 +324,7 @@ export class GameRoom {
         return reply({
           status: room.status,
           category: room.category,
+          quizTitle: room.quizTitle,
           finalSeconds: room.status === "playing" && Number.isFinite(room.endsAt) && room.endsAt-Date.now() <= 60000 ? Math.max(0,Math.ceil((room.endsAt-Date.now())/1000)) : null,
           questionIndex: index,
           totalQuestions: (room.questions||QUESTIONS).length,
