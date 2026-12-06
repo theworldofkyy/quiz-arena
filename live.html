@@ -204,15 +204,32 @@ function movieAvailability(){const n=moviePool().length; $("movieAvailability").
 for(const id of ["movieCategory","movieExtra","movieLevel","movieLength"])$(id).addEventListener("change",movieAvailability);movieAvailability();
 const movieAssetKey=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function moviePhoto(path,cls,onload){const img=document.createElement("img");img.className=cls;img.alt="";img.decoding="async";img.hidden=true;img.onload=()=>{img.hidden=false;if(onload)onload();};img.onerror=()=>img.remove();img.src=path;return img;}
+// Original procedural SVG scenery, no external photos or studio assets.
+function originalScene(movie,theme){
+ const m=movie.toLowerCase();
+ const kind=/frozen|ice/.test(m)?"ice":/cars|racing|turbo/.test(m)?"road":/moana|nemo|mermaid|ocean|shark|luca/.test(m)?"sea":/lion|jungle|robin|tarzan|madagascar/.test(m)?"forest":/toy|lego/.test(m)?"toys":/space|wall.e|lightyear/.test(m)?"space":/dragon|shrek|beauty|cinderella|tangled|brave|aladdin|sleeping/.test(m)?"castle":"cinema";
+ const shapes={
+ ice:'<path d="M0 150 110 25 205 150 310 10 470 150 580 35 720 150V180H0Z" fill="#d8f7ff"/><path d="M260 170V85h35V48l20-30 20 30v37h35v85" fill="#82cce9" stroke="#fff" stroke-width="3"/>',
+ road:'<path d="M0 95 160 40 280 100 440 28 720 110V180H0Z" fill="#d49b69"/><path d="M280 180 340 100h40l90 80" fill="#34354b"/><path d="M365 110l10 70" stroke="#fff" stroke-width="5" stroke-dasharray="12 10"/>',
+ sea:'<circle cx="570" cy="40" r="28" fill="#ffe6a0"/><path d="M0 95Q90 65 180 95T360 95T540 95T720 95V180H0Z" fill="#34c7ca"/><path d="M0 135Q90 105 180 135T360 135T540 135T720 135V180H0Z" fill="#187da8"/><path d="M115 115h100l-20 15h-60zM160 45v65h-42z" fill="#fff1cb"/>',
+ forest:'<circle cx="530" cy="52" r="35" fill="#ffcf78"/><path d="M0 130Q180 70 360 130T720 120V180H0Z" fill="#719c57"/><path d="M95 160V75m530 85V65" stroke="#61432e" stroke-width="12"/><ellipse cx="95" cy="65" rx="75" ry="22" fill="#285c49"/><ellipse cx="625" cy="60" rx="80" ry="25" fill="#285c49"/>',
+ toys:'<rect x="70" y="75" width="80" height="80" rx="8" fill="#ffbf58"/><rect x="160" y="105" width="65" height="50" rx="8" fill="#66d6d2"/><circle cx="590" cy="105" r="45" fill="#f28cae"/><path d="M480 150 530 65 580 150Z" fill="#b9e27c"/>',
+ space:'<circle cx="110" cy="80" r="48" fill="#f6ad75"/><ellipse cx="110" cy="80" rx="76" ry="14" fill="none" stroke="#ffe2aa" stroke-width="7" transform="rotate(-18 110 80)"/><circle cx="590" cy="55" r="24" fill="#a9d7ff"/><path d="M530 150l24-65 24 65-24-15z" fill="#eee"/>',
+ castle:'<path d="M0 145Q160 80 320 145T720 130V180H0Z" fill="#567d75"/><path d="M260 165V80h40v-30l25-30 25 30v55h40V55l25-30 25 30v110Z" fill="#e5c5a5"/><path d="M340 165v-30q20-30 40 0v30" fill="#54456c"/>',
+ cinema:'<rect x="70" y="60" width="130" height="85" rx="8" fill="#25223e"/><path d="M70 60l130-35 8 25-130 35z" fill="#eee"/><circle cx="590" cy="90" r="50" fill="#d6b4f5"/><path d="M570 62l48 28-48 28z" fill="#493875"/>'};
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180"><defs><linearGradient id="g"><stop stop-color="'+theme[0]+'"/><stop offset="1" stop-color="'+theme[1]+'"/></linearGradient></defs><rect width="720" height="180" fill="url(#g)"/>'+shapes[kind]+'</svg>';
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
 let activeMovie="";
 function movieVisual(movie){
  activeMovie=movie||"";
  const el=$("movieScene");el.hidden=!movie;$("game").classList.toggle("movieVisual",!!movie);if(!movie)return;
  const m=movie.toLowerCase();const theme=/frozen|ice/.test(m)?["#122b65","#80d9ee","❄️","🏔️"]:/cars|racing/.test(m)?["#7a2d32","#f4ae58","🏁","🏜️"]:/moana|nemo|mermaid|ocean/.test(m)?["#124b82","#31c5b8","🌊","🌴"]:/lion|jungle|robin|tarzan/.test(m)?["#174a43","#a9b65b","🌳","🌄"]:/toy/.test(m)?["#513e90","#e8a4ba","🧩","⭐"]:/space|wall.e/.test(m)?["#171b52","#756ce4","🪐","✨"]:["#38275e","#9c69d8","🎬","✨"];
- el.style.background="linear-gradient(145deg,"+theme[0]+","+theme[1]+")";el.replaceChildren();const art=document.createElement("span");art.className="movieScenery";art.textContent=theme[2]+"　"+theme[3];art.setAttribute("aria-hidden","true");const title=document.createElement("strong");title.textContent=movie;el.append(art,title);el.prepend(moviePhoto("./assets/movie-photos/"+movieAssetKey(movie)+"/scene.webp","movieScenePhoto",()=>art.hidden=true));
+ el.style.background="linear-gradient(145deg,"+theme[0]+","+theme[1]+")";el.replaceChildren();const art=document.createElement("span");art.className="movieScenery";art.textContent=theme[2]+"　"+theme[3];art.setAttribute("aria-hidden","true");const title=document.createElement("strong");title.textContent=movie;el.append(art,title);el.prepend(moviePhoto(originalScene(movie,theme),"movieScenePhoto",()=>art.hidden=true));
 }
 const visualIcons={fox:"🦊",bear:"🐻",lion:"🦁",rabbit:"🐰",bunny:"🐰",horse:"🐴",reindeer:"🦌",pig:"🐷",rooster:"🐓",chicken:"🐔",turtle:"🐢",crab:"🦀",dog:"🐶",cat:"🐱",fish:"🐟",shark:"🦈",elephant:"🐘",monkey:"🐒",tiger:"🐯",mouse:"🐭",wolf:"🐺",owl:"🦉",duck:"🦆",frog:"🐸",bus:"🚌","tow truck":"🚚","race car":"🏎️",tractor:"🚜",car:"🚗",boat:"⛵",train:"🚂",plane:"✈️",apple:"🍎",banana:"🍌",mango:"🥭",snowman:"⛄",dragon:"🐉",robot:"🤖",castle:"🏰",crown:"👑",sword:"⚔️"};
-function visualAnswer(el,option,enabled){el.textContent=option;if(!enabled)return;const emoji=visualIcons[String(option).trim().toLowerCase()];const icon=document.createElement("span");icon.className="movieAnswerIcon";icon.setAttribute("aria-hidden","true");icon.textContent=emoji||"";if(emoji)el.prepend(icon);if(activeMovie)el.prepend(moviePhoto("./assets/movie-photos/"+movieAssetKey(activeMovie)+"/"+movieAssetKey(option)+".webp","movieCharacterPhoto",()=>icon.hidden=true));}
+function visualAnswer(el,option,enabled){el.textContent=option;if(!enabled)return;const emoji=visualIcons[String(option).trim().toLowerCase()];const icon=document.createElement("span");icon.className="movieAnswerIcon";icon.setAttribute("aria-hidden","true");icon.textContent=emoji||"";if(emoji)el.prepend(icon);// Only generic answer icons until individual photographs are rights-cleared.
+}
 function basicQuizVisual(category,question){
  movieVisual(null);
  const themes={animals:["Animals and Nature","#145b49","#86c66a","🌿","🐾"],colours:["Colours and Shapes","#633b98","#e5a85b","🎨","🔷"],spelling:["English Spelling","#234e91","#6cb9dd","📚","✏️"],maths:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],math:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],knowledge:["General Knowledge","#215c79","#76c9b9","🌐","💡"],science:["Science and Space","#20265f","#786cda","🔬","✨"],logic:["Riddles and Logic","#713c75","#d28ab8","🧩","💭"],mixed:["Mixed Knowledge","#285b85","#a57bdb","📚","💡"],tamil:["Tamil Learning","#765024","#e7b76c","📖","✏️"]};
