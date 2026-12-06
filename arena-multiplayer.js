@@ -66,9 +66,9 @@ function awardPoints(p,index){
 function stealRate(){const r=Math.random();return r<0.65?0.1:r<0.95?0.25:0.5;}
 function transferPoints(p,t,rate){const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
 function transferFixed(p,t,amount){const n=Math.min(amount,t.score,Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
-function firstSteal(){return 2+Math.floor(Math.random()*2);}
+function firstSteal(){return 3+Math.floor(Math.random()*2);}
 function unlockSteal(p,index){
-  if(index<p.nextSteal || Math.random()>=0.25)return false;
+  if(index<p.nextSteal)return false;
   p.nextSteal=index+2+Math.floor(Math.random()*3);
   return true;
 }
@@ -242,7 +242,7 @@ export class GameRoom {
         let earned=0;
         if (correct) {
           earned=awardPoints(player,room.questionIndex);
-          player.stealQuestion = unlockSteal(player,room.questionIndex) ? room.questionIndex : -1;
+          player.stealQuestion = (room.players.some(p=>p!==player&&p.score>0&&p.secret)&&unlockSteal(player,room.questionIndex)) ? room.questionIndex : -1;
         }
 
         player.hack=player.stealQuestion===room.questionIndex?challenge(room.players,player):null;
