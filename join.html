@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join Game | Quiz Arena</title>
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -21,49 +21,60 @@ body {
   color: white;
   padding: 20px;
 }
+
 .container {
   width: 100%;
   max-width: 420px;
   text-align: center;
 }
+
 h1 {
-  font-size: 48px;
+  font-size: 44px;
   font-weight: 900;
-  margin: 10px 0;
   text-shadow: 0 5px #27105e;
 }
+
 .subtitle {
-  color: #e1d5ff;
   letter-spacing: 4px;
+  color: #e1d5ff;
   font-weight: bold;
 }
+
 .panel {
   background: white;
   color: #242044;
   border-radius: 24px;
-  padding: 28px;
-  margin-top: 35px;
+  padding: 25px;
+  margin-top: 30px;
   box-shadow: 0 12px 0 #281060,
     0 20px 50px #0005;
 }
+
 input {
   width: 100%;
-  padding: 18px;
+  padding: 17px;
+  margin: 8px 0;
   border: 3px solid #ded8f5;
   border-radius: 14px;
   text-align: center;
-  font-size: 30px;
+  font-size: 22px;
   font-weight: bold;
-  letter-spacing: 6px;
   outline: none;
 }
+
 input:focus {
   border-color: #7744ee;
 }
+
+#gameCode {
+  font-size: 30px;
+  letter-spacing: 6px;
+}
+
 button {
   width: 100%;
   padding: 18px;
-  margin-top: 18px;
+  margin-top: 15px;
   background: #7139ed;
   color: white;
   border: none;
@@ -73,10 +84,11 @@ button {
   box-shadow: 0 5px #4820aa;
   cursor: pointer;
 }
-button:active {
-  transform: translateY(4px);
-  box-shadow: none;
+
+button:disabled {
+  opacity: 0.6;
 }
+
 a {
   display: inline-block;
   color: white;
@@ -84,72 +96,263 @@ a {
   text-decoration: none;
   font-weight: bold;
 }
+
 #message {
-  font-size: 14px;
   color: #b42318;
-  min-height: 20px;
+  font-size: 14px;
 }
+
+#welcome {
+  overflow-wrap: anywhere;
+}
+
+#waiting {
+  display: none;
+}
+
 .trophy {
   font-size: 65px;
   animation: float 3s ease-in-out infinite;
 }
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #e7dcff;
+  border-top-color: #7139ed;
+  border-radius: 50%;
+  margin: 25px auto;
+  animation: spin 1s linear infinite;
+}
+
 @keyframes float {
   0%,100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
 }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
   <div class="trophy">🏆</div>
   <h1>QUIZ ARENA</h1>
   <p class="subtitle">THINK. PLAY. WIN.</p>
 
-  <div class="panel">
+  <div class="panel" id="entry">
+
     <h2>Join a Game</h2>
-    <p>Enter your 6-digit game code</p>
 
     <form id="joinForm">
-      <input id="gameCode"
+
+      <input
+        id="gameCode"
         type="text"
         inputmode="numeric"
         maxlength="6"
-        placeholder="000000"
+        placeholder="Game Code"
         autocomplete="off"
         aria-label="Game code"
         required>
 
-      <button type="submit">JOIN GAME</button>
+      <input
+        id="nickname"
+        type="text"
+        maxlength="20"
+        placeholder="Your Nickname"
+        autocomplete="off"
+        aria-label="Nickname"
+        required>
+
+      <button id="joinButton" type="submit">
+        JOIN GAME
+      </button>
+
     </form>
 
     <p id="message" role="status"></p>
+
+  </div>
+
+  <div class="panel" id="waiting">
+
+    <h2>🎉 You're In!</h2>
+    <h3 id="welcome"></h3>
+
+    <div class="spinner"></div>
+
+    <h3 id="status">
+      Waiting for host...
+    </h3>
+
+    <p id="playerCount"></p>
+    <p id="roomDisplay"></p>
+
   </div>
 
   <a href="index.html">← Back to Home</a>
+
 </div>
 
 <script>
-const code = document.getElementById("gameCode");
-const message = document.getElementById("message");
 
-code.addEventListener("input", () => {
-  code.value = code.value.replace(/\D/g, "");
+const codeInput =
+  document.getElementById("gameCode");
+
+const message =
+  document.getElementById("message");
+
+let roomCode = "";
+let playerId = "";
+let lobbyTimer = null;
+
+codeInput.addEventListener("input", () => {
+  codeInput.value =
+    codeInput.value.replace(/\D/g, "");
 });
 
 document.getElementById("joinForm")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async event => {
+
   event.preventDefault();
 
-  if (!/^\d{6}$/.test(code.value)) {
+  const code = codeInput.value.trim();
+
+  const name = document
+    .getElementById("nickname")
+    .value.trim();
+
+  const button =
+    document.getElementById("joinButton");
+
+  if (!/^\d{6}$/.test(code)) {
     message.textContent =
-      "Please enter a valid 6-digit game code.";
+      "Enter a valid 6-digit game code.";
     return;
   }
 
-  message.textContent =
-    "Multiplayer connection is not available yet.";
+  if (!name) {
+    message.textContent =
+      "Please enter a nickname.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "JOINING...";
+  message.textContent = "";
+
+  try {
+
+    const response = await fetch(
+      "/api/room/" + code + "/join",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Unable to join game"
+      );
+    }
+
+    roomCode = code;
+    playerId = data.player.id;
+
+    sessionStorage.setItem(
+      "roomCode", roomCode
+    );
+
+    sessionStorage.setItem(
+      "playerId", playerId
+    );
+
+    sessionStorage.setItem(
+      "playerName", name
+    );
+
+    document.getElementById("entry")
+      .style.display = "none";
+
+    document.getElementById("waiting")
+      .style.display = "block";
+
+    document.getElementById("welcome")
+      .textContent = "Welcome, " + name + "!";
+
+    document.getElementById("roomDisplay")
+      .textContent = "Game Code: " + roomCode;
+
+    lobbyTimer = setInterval(checkLobby, 2000);
+    await checkLobby();
+
+  } catch (error) {
+
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "JOIN GAME";
+
+  }
+
 });
+
+async function checkLobby() {
+
+  try {
+
+    const response = await fetch(
+      "/api/room/" + roomCode + "/state",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Connection unavailable");
+    }
+
+    const game = await response.json();
+
+    document.getElementById("playerCount")
+      .textContent =
+      "👥 Players: " + game.players.length;
+
+    if (game.status === "playing") {
+
+      clearInterval(lobbyTimer);
+
+      document.querySelector(".spinner")
+        .style.display = "none";
+
+      document.getElementById("status")
+        .textContent =
+        "🚀 Game started! Gameplay coming next.";
+
+    } else {
+
+      document.getElementById("status")
+        .textContent = "Waiting for host...";
+
+    }
+
+  } catch (error) {
+
+    document.getElementById("status")
+      .textContent = "Reconnecting...";
+
+  }
+
+}
+
 </script>
 
 </body>
