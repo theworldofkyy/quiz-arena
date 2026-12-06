@@ -97,7 +97,7 @@ a { color: #19734c; }
 #menu .panel{background:linear-gradient(145deg,#28204b,#171b38);color:#f7f4ff;border:1px solid #9274e899;box-shadow:0 12px 36px #08051d88,inset 0 1px #ffffff20}#menu h2{color:#f4eaff;margin:8px 0 18px;font-size:clamp(24px,5vw,32px);text-shadow:0 0 20px #a875ff66}#menu p{color:#d8cff5}#soloSetup label{display:flex;flex-direction:column;gap:8px;text-align:left;font-weight:700;font-size:14px;letter-spacing:.4px;color:#d8c9ff}#soloSetup select{width:100%;min-width:0;max-width:100%;min-height:48px;padding:12px;background:#15152f;color:#fff;border:1px solid #8871d7;border-radius:12px;font-size:16px;font-family:inherit}#soloSetup p{margin:14px 0}#soloSetup select[multiple]{min-height:110px}#soloButton,#joinButton{background:linear-gradient(135deg,#2563eb,#4931b8)}#soloStart{background:linear-gradient(135deg,#147b61,#17684d);border:1px solid #64e5ba88}#hostButton{background:linear-gradient(135deg,#8044ef,#4e2cb9);border:1px solid #bc9aff88}#menu button{min-height:54px;font-size:17px}#codeInput{background:#15152f;color:#ffe38a;border:1px solid #8871d7}#codeInput::placeholder{color:#a99cc8}#menu .panel:first-child{position:relative;overflow:hidden}#menu .panel:first-child:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#54eac2,#a875ff,#ffe38a)}#menu .panel:first-child h2{font-size:34px}#menu .panel:first-child p{font-size:15px}#movieAvailability{font-size:13px}#menu select option{background:#15152f;color:white}
 </style><style>.nicknameDialog{width:min(92vw,420px);background:linear-gradient(145deg,#28204b,#171b38);color:#fff;border:1px solid #a875ff;border-radius:24px;padding:24px;box-shadow:0 0 40px #7843e988}.nicknameDialog::backdrop{background:#08051dcc}.nicknameDialog h2{color:#e5ceff}.nicknameDialog p{color:#d4c8f5}.nicknameDialog label{display:block;text-align:left;margin-bottom:8px}.nicknameDialog input{letter-spacing:normal;font-size:18px;margin-bottom:12px}.nicknameDialog button[data-cancel]{background:#34304f}.nicknameDialog button[type=submit]{background:#147b61}</style><style>.nicknameDialog{max-height:88dvh;overflow:auto}.avatarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.avatarGrid .avatarTile{min-width:0;padding:5px;margin:0;background:#17152e;border:2px solid #625397;box-shadow:none;font-size:12px}.avatarTile svg{display:block;width:100%;height:auto}.avatarTile[aria-pressed=true]{border-color:#67ffce;box-shadow:0 0 12px #67ffce88}.avatarTile span{display:block;padding:4px 0}.rankAvatar{display:inline-block;width:42px;height:42px;vertical-align:middle;margin-right:9px}.rankAvatar svg{width:100%;height:100%}</style><style id="arena-portrait">
 body.arenaPlaying{overflow:hidden;height:100dvh}body.arenaPlaying main{height:100dvh;max-width: min(100%, 600px);display:flex;flex-direction:column;gap:5px;padding:6px 10px;overflow:hidden}body.arenaPlaying main>a,body.arenaPlaying main>h1,body.arenaPlaying main>p:not(#message){display:none}body.arenaPlaying #arenaMute{order:5;align-self:flex-start;padding:4px 9px;font-size:11px}body.arenaPlaying #leaderboard{order:0;flex:none;margin:0;padding:5px 7px}body.arenaPlaying #leaderboard h2{font-size:12px;margin:0 0 3px}body.arenaPlaying #rankings{display:flex;gap:5px;overflow-x:auto}body.arenaPlaying #rankings .player{flex:1 0 95px;min-width:0;margin:0;padding:4px;font-size:11px;text-align:center;line-height:1.2}body.arenaPlaying .rankAvatar{display:block;width:26px;height:26px;margin:0 auto 2px}body.arenaPlaying #game{order:1;flex:1;min-height:0;margin:0;padding:8px;gap:4px;overflow:auto;justify-content:flex-start}body.arenaPlaying #gameTitle{font-size:12px}body.arenaPlaying #myScore{font-size:18px;padding:5px;margin:0}body.arenaPlaying #progress{font-size:11px;margin:2px 0}body.arenaPlaying #question{font-size:clamp(15px,3.8vw,23px);padding:8px;flex:none}body.arenaPlaying #answers{gap:5px;flex:1;min-height:0;grid-auto-rows:minmax(44px,1fr)}body.arenaPlaying #answers .answer,body.arenaPlaying #answers .player{min-height:44px;padding:7px;margin:0;font-size:clamp(13px,3.4vw,19px);line-height:1.15}body.arenaPlaying #feedback{font-size:14px;min-height:0;margin:2px 0}body.arenaPlaying #answeredCount{font-size:11px;margin:2px 0}body.arenaPlaying #nextButton{padding:9px;margin:0;font-size:15px}body.arenaPlaying #stealChoices{padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1;min-height:0;align-content:center}body.arenaPlaying #stealChoices>h3,body.arenaPlaying #stealChoices>p{grid-column:1/-1;font-size:13px;margin:0 0 3px}body.arenaPlaying #stealChoices button{font-size:13px;padding:8px 4px;margin:0;overflow-wrap:anywhere}body.arenaPlaying #game:has(#stealChoices:not([hidden])) #answers,body.arenaPlaying #game:has(#stealChoices:not([hidden])) #question{display:none}body.arenaPlaying #leaveButton{order:4;flex:none;align-self:flex-end;width:auto;padding:5px 12px;margin:0;font-size:12px}body.arenaPlaying #message{order:3;flex:none;font-size:11px;margin:0;overflow-wrap:anywhere}body.arenaPlaying #message:empty{display:none}body.arenaPlaying #arenaMute{position:absolute;bottom:6px;left:10px}body.arenaPlaying #leaveButton{min-height:30px}body.arenaPlaying #game::-webkit-scrollbar{width:3px}
-</style><style>#stealChoices .vaultCard{background:linear-gradient(145deg,#7846bd,#30205e);border:1px solid #e8baff;min-height:58px;color:#fff}#stealChoices .vaultCard:last-child{grid-column:1/-1}</style><style>.frozenPlayer{background:linear-gradient(135deg,#153b67,#245d86)!important;border:2px solid #8cecff!important;box-shadow:inset 0 0 12px #a6eaff66,0 0 8px #66d9ff55}.frozenPlayer small{display:block;color:#b9f4ff;font-size:10px;font-weight:bold}.frozenPlayer .rankAvatar{filter:drop-shadow(0 0 4px #a9faff) saturate(.65)}</style></head>
+</style><style>#stealChoices .vaultCard{background:linear-gradient(145deg,#7846bd,#30205e);border:1px solid #e8baff;min-height:58px;color:#fff}#stealChoices .vaultCard:last-child{grid-column:1/-1}</style><style>.frozenPlayer{background:linear-gradient(135deg,#153b67,#245d86)!important;border:2px solid #8cecff!important;box-shadow:inset 0 0 12px #a6eaff66,0 0 8px #66d9ff55}.frozenPlayer small{display:block;color:#b9f4ff;font-size:10px;font-weight:bold}.frozenPlayer .rankAvatar{filter:drop-shadow(0 0 4px #a9faff) saturate(.65)}</style><style>#movieScene[hidden]{display:none!important}#movieScene{position:relative;isolation:isolate;overflow:hidden;flex:0 0 clamp(46px,9dvh,82px);border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff55}#movieScene strong{z-index:1;color:white;text-shadow:0 2px 5px #000;font-size:clamp(15px,3vw,23px);background:#10152b99;padding:4px 12px;border-radius:12px}.movieScenery{position:absolute;font-size:clamp(30px,7dvh,62px);opacity:.65;inset:0;display:grid;place-items:center;white-space:pre}.movieAnswerIcon{display:block;font-size:clamp(26px,7dvh,64px);line-height:1.1;margin-bottom:4px}.movieVisual #answers .answer{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.movieVisual:has(#stealChoices:not([hidden])) #movieScene{display:none}</style></head>
 <body>
 <main>
 <a href="/">← Quiz Arena</a>
@@ -156,6 +156,7 @@ body.arenaPlaying{overflow:hidden;height:100dvh}body.arenaPlaying main{height:10
 <section id="game" class="panel" hidden>
   <h2 id="gameTitle">💰 Point Heist</h2>
   <p id="progress"></p>
+  <div id="movieScene" hidden></div>
   <h2 id="question"></h2>
   <div id="answers" class="answers"></div>
   <p id="feedback" role="status"></p>
@@ -201,10 +202,17 @@ function movieSelection(){return [...new Set([$("movieCategory").value,...Array.
 function moviePool(){const movies=movieSelection(),level=$("movieLevel").value;return (window.KYY_MOVIE_QUESTIONS||[]).filter(q=>(movies.includes("all")||movies.includes(q.movie))&&(level==="all"||q.level===level));}
 function movieAvailability(){const n=moviePool().length; $("movieAvailability").textContent=n+" questions available for this selection. Games use up to the selected length.";}
 for(const id of ["movieCategory","movieExtra","movieLevel","movieLength"])$(id).addEventListener("change",movieAvailability);movieAvailability();
+function movieVisual(movie){
+ const el=$("movieScene");el.hidden=!movie;$("game").classList.toggle("movieVisual",!!movie);if(!movie)return;
+ const m=movie.toLowerCase();const theme=/frozen|ice/.test(m)?["#122b65","#80d9ee","❄️","🏔️"]:/cars|racing/.test(m)?["#7a2d32","#f4ae58","🏁","🏜️"]:/moana|nemo|mermaid|ocean/.test(m)?["#124b82","#31c5b8","🌊","🌴"]:/lion|jungle|robin|tarzan/.test(m)?["#174a43","#a9b65b","🌳","🌄"]:/toy/.test(m)?["#513e90","#e8a4ba","🧩","⭐"]:/space|wall.e/.test(m)?["#171b52","#756ce4","🪐","✨"]:["#38275e","#9c69d8","🎬","✨"];
+ el.style.background="linear-gradient(145deg,"+theme[0]+","+theme[1]+")";el.replaceChildren();const art=document.createElement("span");art.className="movieScenery";art.textContent=theme[2]+"　"+theme[3];art.setAttribute("aria-hidden","true");const title=document.createElement("strong");title.textContent=movie;el.append(art,title);
+}
+const visualIcons={fox:"🦊",bear:"🐻",lion:"🦁",rabbit:"🐰",bunny:"🐰",horse:"🐴",reindeer:"🦌",pig:"🐷",rooster:"🐓",chicken:"🐔",turtle:"🐢",crab:"🦀",dog:"🐶",cat:"🐱",fish:"🐟",shark:"🦈",elephant:"🐘",monkey:"🐒",tiger:"🐯",mouse:"🐭",wolf:"🐺",owl:"🦉",duck:"🦆",frog:"🐸",bus:"🚌","tow truck":"🚚","race car":"🏎️",tractor:"🚜",car:"🚗",boat:"⛵",train:"🚂",plane:"✈️",apple:"🍎",banana:"🍌",mango:"🥭",snowman:"⛄",dragon:"🐉",robot:"🤖",castle:"🏰",crown:"👑",sword:"⚔️"};
+function visualAnswer(el,option,enabled){el.textContent=option;if(!enabled)return;const emoji=visualIcons[String(option).trim().toLowerCase()];if(!emoji)return;const icon=document.createElement("span");icon.className="movieAnswerIcon";icon.setAttribute("aria-hidden","true");icon.textContent=emoji;el.prepend(icon);}
 function selectedQuestions(){
   if($("quizLanguage").value==="movies"){
     const pool=shuffled(moviePool()),limit=$("movieLength").value;
-    return (limit==="all"?pool:pool.slice(0,Number(limit))).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return [q.q,order.map(i=>q.options[i]),order.indexOf(q.answer)];});
+    return (limit==="all"?pool:pool.slice(0,Number(limit))).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return [q.q,order.map(i=>q.options[i]),order.indexOf(q.answer),q.movie];});
   }
   if($("quizLanguage").value==="english"){
     if(!window.EnglishQuizzes)throw new Error("English quizzes could not load. Refresh and try again.");
@@ -293,7 +301,7 @@ function soloRound(){
   s.botNotice="";s.hack=null;s.vault=null;s.answered=false;s.claimed=false;s.ready=false;s.canSteal=false;
   showScreen("game");
   tickSolo(s);
-  $("question").textContent=q[0];
+  movieVisual(s.movieMode?q[3]:null);$("question").textContent=q[0];
   $("feedback").textContent="";
   $("answeredCount").textContent="AI opponents are thinking…";
   $("stealChoices").hidden=true;
@@ -301,7 +309,7 @@ function soloRound(){
   $("nextButton").hidden=true;
   $("answers").replaceChildren();
   q[1].forEach((option,i)=>{
-    const b=document.createElement("button");b.className="answer";b.textContent=option;
+    const b=document.createElement("button");b.className="answer";visualAnswer(b,option,s.movieMode);
     b.onclick=()=>{
       if(solo!==s||s.finished||s.answered)return;
       s.correct=i===q[2];if(!s.correct&&s.players[0].chance){s.players[0].chance=false;b.disabled=true;$("feedback").textContent="Second Chance! Try again.";return;}s.answered=true;streakAward(s.players[0],s.correct);
@@ -543,6 +551,7 @@ async function refreshRoom(session) {
         data.question.question;
 
       if (questionIndex !== data.questionIndex) {
+        movieVisual(data.category==="movies"?(data.question.movie||data.quizTitle||"Movie World"):null);
         questionIndex = data.questionIndex;
         answered = false;
         $("feedback").textContent = "";
@@ -552,7 +561,7 @@ async function refreshRoom(session) {
           data.question.options.forEach((option, i) => {
             const button = document.createElement("button");
             button.className = "answer";
-            button.textContent = option;
+            visualAnswer(button,option,data.category==="movies");
             button.disabled = busy;
             button.onclick = () => submitAnswer(i);
             $("answers").appendChild(button);
@@ -561,7 +570,7 @@ async function refreshRoom(session) {
           data.question.options.forEach(option => {
             const div = document.createElement("div");
             div.className = "player";
-            div.textContent = option;
+            visualAnswer(div,option,data.category==="movies");
             $("answers").appendChild(div);
           });
         }
