@@ -264,15 +264,9 @@ function visualAnswer(el,option,enabled,question){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">'+art+'</svg>';
  const img=document.createElement("img");img.alt="";img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);icon.append(img);
  }
- const photos={reptile:["Green iguana.jpg","Jim Conrad"],amphibian:["Green tree frog on green leaf.jpg","Jane M. Rohling / USFWS"],mammal:["Elephant african.jpg","Adrian Pingstone"],bird:["Parrot.red.macaw.1.arp.750pix.jpg","Adrian Pingstone"]};
- const photo=!sound&&photos[key];
- if(photo){
- const file=photo[0].replace(/ /g,"_");
- const img=document.createElement("img");img.className="arenaRealPhoto";img.alt="";img.referrerPolicy="no-referrer";img.title=photo[1]+" — public domain, Wikimedia Commons";
- img.onload=()=>{icon.replaceChildren(img);icon.classList.add("arenaPhotoLoaded");};
- img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=320";
- el.title=photo[1]+" — public domain. Source: https://commons.wikimedia.org/wiki/File:"+file;
- }
+ // Original representative animal illustrations; no external photo or license claims.
+ const animalArt={"reptile":"<path d=\"M12 49Q30 24 57 35L77 25 91 31 79 43 59 46Q36 65 12 49Z\" fill=\"#79b85a\"/><path d=\"M15 49Q3 59 4 33M40 43l-9 17m26-17 12 15\" fill=\"none\" stroke=\"#79b85a\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"32\" r=\"2\" fill=\"#172b20\"/>","amphibian":"<ellipse cx=\"50\" cy=\"43\" rx=\"25\" ry=\"17\" fill=\"#72bb65\"/><ellipse cx=\"50\" cy=\"29\" rx=\"23\" ry=\"15\" fill=\"#9bd66e\"/><circle cx=\"34\" cy=\"18\" r=\"9\" fill=\"#a8df78\"/><circle cx=\"66\" cy=\"18\" r=\"9\" fill=\"#a8df78\"/><circle cx=\"34\" cy=\"18\" r=\"4\"/><circle cx=\"66\" cy=\"18\" r=\"4\"/><path d=\"M30 43Q4 40 15 60h23m32-17q26-3 15 17H62\" fill=\"none\" stroke=\"#72bb65\" stroke-width=\"8\" stroke-linecap=\"round\"/>","mammal":"<ellipse cx=\"42\" cy=\"34\" rx=\"30\" ry=\"21\" fill=\"#aab7c9\"/><path d=\"M22 44v18m19-18v18m20-18v18\" stroke=\"#aab7c9\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"31\" r=\"19\" fill=\"#b9c5d4\"/><ellipse cx=\"60\" cy=\"30\" rx=\"12\" ry=\"17\" fill=\"#8999af\"/><path d=\"M83 34v20q0 9 10 4\" fill=\"none\" stroke=\"#b9c5d4\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"26\" r=\"2\"/>","bird":"<path d=\"M38 43L24 66 52 48\" fill=\"#347dca\"/><ellipse cx=\"48\" cy=\"36\" rx=\"17\" ry=\"24\" transform=\"rotate(25 48 36)\" fill=\"#e75a4d\"/><circle cx=\"61\" cy=\"17\" r=\"14\" fill=\"#ef6654\"/><path d=\"M70 13l15 8-15 5z\" fill=\"#eac06c\"/><path d=\"M48 27Q22 35 42 53Q60 45 48 27\" fill=\"#eab84e\"/><circle cx=\"65\" cy=\"15\" r=\"3\" fill=\"#222\"/><path d=\"M20 62h65\" stroke=\"#98744f\" stroke-width=\"5\" stroke-linecap=\"round\"/>"};
+ if(!sound&&animalArt[key]){const img=document.createElement("img");img.alt="";img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">'+animalArt[key]+'</svg>');icon.replaceChildren(img);}
  el.prepend(icon);
 }
 // Original category artwork; neutral decorative scenes never use the correct answer.
