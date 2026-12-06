@@ -197,7 +197,7 @@ export class GameRoom {
           return reply({ error: "Wait for players" }, 400);
         }
 
-        room.questions=body.category==="movies"?shuffled(globalThis.KYY_MOVIE_QUESTIONS.filter(q=>{const movies=Array.isArray(body.movies)?body.movies:[body.movie||"all"];return (movies.includes("all")||movies.includes(q.movie))&&(!body.level||body.level==="all"||q.level===body.level);})).slice(0,body.length==="all"?undefined:([10,20,30,50,120].includes(Number(body.length))?Number(body.length):120)).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return {question:q.q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};}):body.category&&body.category!=="tamil"?shuffled(quizBank(body.category,body.age)).slice(0,[20,30,50].includes(Number(body.length))?Number(body.length):30):QUESTIONS;
+        room.questions=body.category==="movies"?shuffled(globalThis.KYY_MOVIE_QUESTIONS.filter(q=>{const movies=Array.isArray(body.movies)?body.movies:[body.movie||"all"];return (movies.includes("all")||movies.includes(q.movie))&&(!body.level||body.level==="all"||q.level===body.level);})).slice(0,body.length==="all"?undefined:([10,20,30,50,120].includes(Number(body.length))?Number(body.length):120)).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return {movie:q.movie,question:q.q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};}):body.category&&body.category!=="tamil"?shuffled(quizBank(body.category,body.age)).slice(0,[20,30,50].includes(Number(body.length))?Number(body.length):30):QUESTIONS;
         room.category=body.category;room.quizTitle=body.category==="movies"?(Array.isArray(body.movies)&&body.movies.length>1?"Mixed Movies":String(body.movie||"All movies").slice(0,100)):"";
         if(!room.questions.length)return reply({error:"Unknown quiz"},400);
         room.status = "playing";
@@ -330,6 +330,7 @@ export class GameRoom {
           totalQuestions: (room.questions||QUESTIONS).length,
           question: q ? {
             question: q.question,
+            movie: q.movie||null,
             options: q.options
           } : null,
           players: room.players.map(p => ({
