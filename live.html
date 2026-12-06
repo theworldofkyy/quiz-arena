@@ -213,6 +213,14 @@ function movieVisual(movie){
 }
 const visualIcons={fox:"🦊",bear:"🐻",lion:"🦁",rabbit:"🐰",bunny:"🐰",horse:"🐴",reindeer:"🦌",pig:"🐷",rooster:"🐓",chicken:"🐔",turtle:"🐢",crab:"🦀",dog:"🐶",cat:"🐱",fish:"🐟",shark:"🦈",elephant:"🐘",monkey:"🐒",tiger:"🐯",mouse:"🐭",wolf:"🐺",owl:"🦉",duck:"🦆",frog:"🐸",bus:"🚌","tow truck":"🚚","race car":"🏎️",tractor:"🚜",car:"🚗",boat:"⛵",train:"🚂",plane:"✈️",apple:"🍎",banana:"🍌",mango:"🥭",snowman:"⛄",dragon:"🐉",robot:"🤖",castle:"🏰",crown:"👑",sword:"⚔️"};
 function visualAnswer(el,option,enabled){el.textContent=option;if(!enabled)return;const emoji=visualIcons[String(option).trim().toLowerCase()];const icon=document.createElement("span");icon.className="movieAnswerIcon";icon.setAttribute("aria-hidden","true");icon.textContent=emoji||"";if(emoji)el.prepend(icon);if(activeMovie)el.prepend(moviePhoto("./assets/movie-photos/"+movieAssetKey(activeMovie)+"/"+movieAssetKey(option)+".webp","movieCharacterPhoto",()=>icon.hidden=true));}
+function basicQuizVisual(category,question){
+ movieVisual(null);
+ const themes={animals:["Animals and Nature","#145b49","#86c66a","🌿","🐾"],colours:["Colours and Shapes","#633b98","#e5a85b","🎨","🔷"],spelling:["English Spelling","#234e91","#6cb9dd","📚","✏️"],maths:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],math:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],knowledge:["General Knowledge","#215c79","#76c9b9","🌐","💡"],science:["Science and Space","#20265f","#786cda","🔬","✨"],logic:["Riddles and Logic","#713c75","#d28ab8","🧩","💭"],mixed:["Mixed Knowledge","#285b85","#a57bdb","📚","💡"],tamil:["Tamil Learning","#765024","#e7b76c","📖","✏️"]};
+ const t=themes[category]||themes.mixed;
+ const el=$("movieScene");el.hidden=false;el.replaceChildren();el.style.background="linear-gradient(145deg,"+t[1]+","+t[2]+")";
+ const art=document.createElement("span");art.className="movieScenery";art.setAttribute("aria-hidden","true");art.textContent=t[3]+"　　　　　　　　　"+t[4];
+ const title=document.createElement("strong");title.textContent=t[0];el.append(art,title);
+}
 function selectedQuestions(){
   if($("quizLanguage").value==="movies"){
     const pool=shuffled(moviePool()),limit=$("movieLength").value;
@@ -305,7 +313,7 @@ function soloRound(){
   s.botNotice="";s.hack=null;s.vault=null;s.answered=false;s.claimed=false;s.ready=false;s.canSteal=false;
   showScreen("game");
   tickSolo(s);
-  movieVisual(s.movieMode?q[3]:null);$("question").textContent=q[0];
+  if(s.movieMode)movieVisual(q[3]);else basicQuizVisual(s.category,q[0]);$("question").textContent=q[0];
   $("feedback").textContent="";
   $("answeredCount").textContent="AI opponents are thinking…";
   $("stealChoices").hidden=true;
@@ -371,7 +379,7 @@ $("soloButton").onclick=()=>{if(busy)return; $("soloSetup").hidden=false; $("sol
     try{questions=selectedQuestions();if(!questions.length)throw new Error("No questions available.");}catch(e){message(e.message);return;}
     const secret=await chooseNickname();if(!secret)return;
     const d=$("soloDifficulty").value;
-    solo={questions,movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 '+$("movieCategory").selectedOptions[0].textContent:$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
+    solo={questions,category:$("quizLanguage").value==="english"?$("quizCategory").value:"tamil",movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 '+$("movieCategory").selectedOptions[0].textContent:$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
     solo.players[0].secret=secret;solo.players[0].avatar=chosenAvatar;solo.players.slice(1).forEach((p,i)=>p.avatar=(chosenAvatar+i+1)%24);
     solo.players.slice(1).forEach(p=>p.secret=nickname(solo.players.map(t=>t.secret)));
     solo.players.forEach(p=>p.nextSteal=3+Math.floor(Math.random()*2));
@@ -555,7 +563,7 @@ async function refreshRoom(session) {
         data.question.question;
 
       if (questionIndex !== data.questionIndex) {
-        movieVisual(data.category==="movies"?(data.question.movie||data.quizTitle||"Movie World"):null);
+        if(data.category==="movies")movieVisual(data.question.movie||data.quizTitle||"Movie World");else basicQuizVisual(data.category,data.question.question);
         questionIndex = data.questionIndex;
         answered = false;
         $("feedback").textContent = "";
