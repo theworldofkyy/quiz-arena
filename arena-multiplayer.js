@@ -48,6 +48,9 @@ const QUESTIONS = [
 {"question":"What is rain in Tamil?","options":["காற்று","மழை","பூனை","நாய்"],"answer":1},
 {"question":"What is wind in Tamil?","options":["நாய்","பூனை","காற்று","பால்"],"answer":2}
 ];
+function vaultCards(){return ["double","shield","diamond","swap","hack","freeze","magnet","mega","chance","jackpot"].sort(()=>Math.random()-.5).slice(0,3);}
+function applyPower(p,players,power,index){const targets=players.filter(t=>t!==p&&t.score>0&&!t.shield);const t=targets.sort((a,b)=>b.score-a.score)[0];const add=n=>p.score=Math.min(1e12,p.score+Math.floor(n));switch(power){case "double":p.mult=2;break;case "mega":p.mult=3;break;case "shield":p.shield=true;break;case "diamond":add(p.score*.25);break;case "jackpot":add(p.score*.5);break;case "chance":p.chance=true;break;case "swap":if(t){[p.score,t.score]=[t.score,p.score]}break;case "freeze":if(t)t.frozenUntil=index+2;break;case "magnet":for(const other of players.filter(t=>t!==p))transferPoints(p,other,.1);break;}return power;}
+function streakAward(p,correct){p.streak=correct?(p.streak||0)+1:0;}
 function awardPoints(p,index){
   let earned=1000;
   if(index>=6){
@@ -60,12 +63,13 @@ function awardPoints(p,index){
     else if(roll<0.135)earned+=p.score*2;
     else if(roll<0.17)earned+=p.score;
   }
+  earned=Math.floor(earned*(p.mult||1)*((p.streak||0)>=15?3:(p.streak||0)>=10?2:(p.streak||0)>=5?1.5:(p.streak||0)>=3?1.25:1));p.mult=1;
   earned=Math.min(earned,Math.max(0,1000000000000-p.score));
   p.score+=earned;return earned;
 }
 function stealRate(){const r=Math.random();return r<0.65?0.1:r<0.95?0.25:0.5;}
-function transferPoints(p,t,rate){const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
-function transferFixed(p,t,amount){const n=Math.min(amount,t.score,Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
+function transferPoints(p,t,rate){if(t.shield){t.shield=false;return 0;}const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
+function transferFixed(p,t,amount){if(t.shield){t.shield=false;return 0;}const n=Math.min(amount,t.score,Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
 function firstSteal(){return 3+Math.floor(Math.random()*2);}
 function unlockSteal(p,index){
   if(index<p.nextSteal)return false;
@@ -237,12 +241,14 @@ export class GameRoom {
         }
 
         const correct = body.answer === q.answer;
+        if(!correct&&player.chance){player.chance=false;await this.ctx.storage.put("room",room);return reply({retry:true,score:player.score});}
+        streakAward(player,correct);player.vault=null;
         if (!Number.isInteger(player.nextSteal)) player.nextSteal=firstSteal();
 
         let earned=0;
         if (correct) {
           earned=awardPoints(player,room.questionIndex);
-          player.stealQuestion = (room.players.some(p=>p!==player&&p.score>0&&p.secret)&&unlockSteal(player,room.questionIndex)) ? room.questionIndex : -1;
+          player.stealQuestion=-1;if((player.frozenUntil??-1)<room.questionIndex&&unlockSteal(player,room.questionIndex))player.vault={index:room.questionIndex,cards:vaultCards()};
         }
 
         player.hack=player.stealQuestion===room.questionIndex?challenge(room.players,player):null;
@@ -253,13 +259,22 @@ export class GameRoom {
         await this.ctx.storage.put("room", room);
 
         return reply({
-          correct, earned, options:player.hack?.options||[], stealRate: player.stealQuestion===room.questionIndex?player.stealRate:null,
+          vault:!!player.vault,streak:player.streak,correct, earned, options:player.hack?.options||[], stealRate: player.stealQuestion===room.questionIndex?player.stealRate:null,
           stealFixed: player.hack?player.stealFixed:0,
           canSteal: correct && player.stealQuestion === room.questionIndex,
           score: player.score
         });
       }
 
+      if(path==="/power"){
+        const p=room.players.find(p=>p.id===body.playerId);
+        if(room.status!=="playing"||body.questionIndex!==room.questionIndex||!p||p.vault?.index!==room.questionIndex||!Number.isInteger(body.choice)||body.choice<0||body.choice>2)return reply({error:"No available vault"},409);
+        const power=p.vault.cards[body.choice];p.vault=null;
+        if(power==="hack"){p.hack=challenge(room.players,p);if(p.hack){p.stealQuestion=room.questionIndex;p.stealRate=stealRate();p.stealFixed=0;}}
+        else applyPower(p,room.players,power,room.questionIndex);
+        await this.ctx.storage.put("room",room);
+        return reply({power,score:p.score,options:p.hack?.options||[],stealRate:p.stealRate,canSteal:!!p.hack});
+      }
       if (path === "/steal") {
         if (room.status !== "playing" || body.questionIndex !== room.questionIndex)
           return reply({ error: "Question has changed" }, 409);
@@ -385,7 +400,7 @@ export default {
     }
 
     const match = path.match(
-      /^\/arena-api\/room\/(\d{6})\/(join|state|start|answer|next|steal)$/
+      /^\/arena-api\/room\/(\d{6})\/(join|state|start|answer|next|steal|power)$/
     );
 
     if (match) {
