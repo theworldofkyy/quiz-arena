@@ -313,7 +313,7 @@ function soloRound(){
       if(Math.random()<s.accuracy){
         awardPoints(p,s.index);
         const targets=s.players.filter(t=>t!==p&&t.score>0);
-        if(s.index>=p.nextSteal&&targets.length){p.nextSteal=s.index+4+Math.floor(Math.random()*5);if(Math.random()<0.55){
+        if(s.index>=p.nextSteal&&targets.length){p.nextSteal=s.index+2+Math.floor(Math.random()*3);if(Math.random()<0.55){
           const t=targets.sort((a,b)=>b.score-a.score)[0];const n=transferPoints(p,t,stealRate());s.botNotice=p.name+" stole "+n.toLocaleString()+" points from "+t.name;
         }}
       }
@@ -326,7 +326,7 @@ function soloRound(){
 function soloReward(){
   const s=solo;if(!s||s.finished||!s.ready||!s.answered)return;
   if(s.botNotice)$("answeredCount").textContent=s.botNotice;
-  if(s.correct&&!s.claimed&&!s.hack&&s.index>=s.players[0].nextSteal&&s.players.slice(1).some(p=>p.score>0)){s.canSteal=true;s.rate=stealRate();s.players[0].nextSteal=s.index+4+Math.floor(Math.random()*5);}
+  if(s.correct&&!s.claimed&&!s.hack&&s.index>=s.players[0].nextSteal&&s.players.slice(1).some(p=>p.score>0)){s.canSteal=true;s.rate=stealRate();s.players[0].nextSteal=s.index+2+Math.floor(Math.random()*3);}
   const panel=$("stealChoices");panel.replaceChildren();
   if(s.canSteal&&!s.claimed&&!s.hack)s.hack=challenge(s.players,s.players[0]);
   panel.hidden=!s.hack||s.claimed;
@@ -338,12 +338,12 @@ function soloReward(){
         const target=s.players.find(p=>p.secret===s.hack.target);
         const correct=guess===s.hack.target;
         const n=correct?transferPoints(s.players[0],target,s.rate):0;
-        $("feedback").textContent=correct?"Correct hack! +"+n.toLocaleString():"Wrong nickname! Opportunity lost.";
+        $("feedback").textContent=correct?"Correct hack! +"+n.toLocaleString():"Wrong nickname! No points stolen. Continue answering questions.";
         soloRank();soloReward();
       };panel.appendChild(b);
     }
   }
-  $("nextButton").hidden=!panel.hidden;$("nextButton").textContent="Next →";
+  $("nextButton").hidden=!panel.hidden;$("nextButton").textContent="Next Question →";
 }
 $("soloButton").onclick=()=>{if(busy)return; $("soloSetup").hidden=false; $("soloSetup").scrollIntoView({block:"center"});};
   $("soloStart").onclick=async()=>{
@@ -354,7 +354,7 @@ $("soloButton").onclick=()=>{if(busy)return; $("soloSetup").hidden=false; $("sol
     solo={questions,movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 Movie World':$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
     solo.players[0].secret=secret;solo.players[0].avatar=chosenAvatar;solo.players.slice(1).forEach((p,i)=>p.avatar=(chosenAvatar+i+1)%24);
     solo.players.slice(1).forEach(p=>p.secret=nickname(solo.players.map(t=>t.secret)));
-    solo.players.forEach(p=>p.nextSteal=6+Math.floor(Math.random()*5));
+    solo.players.forEach(p=>p.nextSteal=3+Math.floor(Math.random()*2));
     solo.endsAt=Date.now()+(300+Math.floor(Math.random()*301))*1000;
     clearInterval(soloClock);const session=solo;soloClock=setInterval(()=>tickSolo(session),250);
     message("Your secret nickname: "+secret);
@@ -470,7 +470,7 @@ function renderSteal() {
       stealIndex = -1;
       if (questionIndex === index) {
         score = data.score;
-        $("feedback").textContent = data.correct?"Correct hack! +"+data.stolen.toLocaleString():"Wrong nickname! Opportunity lost.";
+        $("feedback").textContent = data.correct?"Correct hack! +"+data.stolen.toLocaleString():"Wrong nickname! No points stolen. Continue answering questions.";
         $("myScore").textContent = "Your points: " + score.toLocaleString();
       }
       renderSteal();
