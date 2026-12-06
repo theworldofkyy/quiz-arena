@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arena | Play. Think. Compete.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg,
+    #080c21, #291354, #102c56, #080c21);
+  background-size: 400% 400%;
+  animation: backgroundMove 15s infinite alternate;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
+
+.logo {
+  font-size: 65px;
+  filter: drop-shadow(0 0 20px #ffcb45);
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 70px);
+  margin: 12px 0;
+  color: #ffd65a;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 5px 0 #8c4c08,
+               0 0 30px #ffb52b66;
+}
+
+.subtitle {
+  color: #ddd5ff;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.menu {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.tile {
+  min-height: 155px;
+  border: 1px solid #ffffff33;
+  border-radius: 24px;
+  padding: 20px 10px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #0006,
+              inset 0 1px 0 #ffffff44;
+  transition: transform .2s;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+}
+
+.tile:active {
+  transform: scale(.96);
+}
+
+.tile .emoji {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.tile strong {
+  display: block;
+  font-size: 19px;
+}
+
+.tile small {
+  display: block;
+  margin-top: 7px;
+  opacity: .85;
+}
+
+.solo {
+  background: linear-gradient(135deg,#9856ff,#5021a9);
+}
+
+.host {
+  background: linear-gradient(135deg,#24ce96,#08634e);
+}
+
+.join {
+  background: linear-gradient(135deg,#36b8ff,#2548c7);
+}
+
+.library {
+  background: linear-gradient(135deg,#ffb547,#d65c16);
+}
+
+.heist {
+  background: linear-gradient(135deg,#ff62b0,#9d195f);
+}
+
+.ranking {
+  background: linear-gradient(135deg,#cfa83a,#76500c);
+}
+
+footer {
+  text-align: center;
+  color: #aaa9c7;
+  padding: 30px 15px;
+  font-size: 12px;
+}
+
+dialog {
+  background: #191b39;
+  color: white;
+  border: 1px solid #7862b4;
+  border-radius: 24px;
+  padding: 28px;
+  width: 85%;
+  max-width: 400px;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: #000a;
+}
+
+.close {
+  background: #ffd65a;
+  color: #171326;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡</div>
+  <h1>QUIZ ARENA</h1>
+  <div class="subtitle">PLAY. THINK. COMPETE.</div>
+</header>
+
+<main class="menu">
+
+  <button class="tile solo"
+    onclick="openMode('Play Solo')">
+    <span class="emoji">🎮</span>
+    <strong>Play Solo</strong>
+    <small>Challenge yourself</small>
+  </button>
+
+  <button class="tile host"
+    onclick="openMode('Host Game')">
+    <span class="emoji">🏆</span>
+    <strong>Host Game</strong>
+    <small>Create a live room</small>
+  </button>
+
+  <button class="tile join"
+    onclick="openMode('Join Game')">
+    <span class="emoji">🚀</span>
+    <strong>Join Game</strong>
+    <small>Enter a game code</small>
+  </button>
+
+  <button class="tile library"
+    onclick="openMode('Quiz Library')">
+    <span class="emoji">📚</span>
+    <strong>Quiz Library</strong>
+    <small>Explore categories</small>
+  </button>
+
+  <button class="tile heist"
+    onclick="openMode('Point Heist')">
+    <span class="emoji">💰</span>
+    <strong>Point Heist</strong>
+    <small>Earn, steal and compete</small>
+  </button>
+
+  <button class="tile ranking"
+    onclick="openMode('Leaderboard')">
+    <span class="emoji">👑</span>
+    <strong>Leaderboard</strong>
+    <small>Become a champion</small>
+  </button>
+
+</main>
+
+<dialog id="modeDialog">
+  <h2 id="modeTitle"></h2>
+  <p>This game mode is coming soon!</p>
+  <button class="close"
+    onclick="document.getElementById('modeDialog').close()">
+    Back
+  </button>
+</dialog>
+
+<footer>
+  © 2026 Quiz Arena. All rights reserved.
+  <p>Play. Learn. Level Up.</p>
+</footer>
+
+<script>
+function openMode(name) {
+  document.getElementById('modeTitle').textContent = name;
+  document.getElementById('modeDialog').showModal();
+}
+</script>
+
+</body>
+</html>
