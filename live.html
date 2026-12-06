@@ -230,13 +230,25 @@ function movieVisual(movie){
 const visualIcons={fox:"🦊",bear:"🐻",lion:"🦁",rabbit:"🐰",bunny:"🐰",horse:"🐴",reindeer:"🦌",pig:"🐷",rooster:"🐓",chicken:"🐔",turtle:"🐢",crab:"🦀",dog:"🐶",cat:"🐱",fish:"🐟",shark:"🦈",elephant:"🐘",monkey:"🐒",tiger:"🐯",mouse:"🐭",wolf:"🐺",owl:"🦉",duck:"🦆",frog:"🐸",bus:"🚌","tow truck":"🚚","race car":"🏎️",tractor:"🚜",car:"🚗",boat:"⛵",train:"🚂",plane:"✈️",apple:"🍎",banana:"🍌",mango:"🥭",snowman:"⛄",dragon:"🐉",robot:"🤖",castle:"🏰",crown:"👑",sword:"⚔️"};
 function visualAnswer(el,option,enabled){el.textContent=option;if(!enabled)return;const emoji=visualIcons[String(option).trim().toLowerCase()];const icon=document.createElement("span");icon.className="movieAnswerIcon";icon.setAttribute("aria-hidden","true");icon.textContent=emoji||"";if(emoji)el.prepend(icon);// Only generic answer icons until individual photographs are rights-cleared.
 }
+// Original category artwork; neutral decorative scenes never use the correct answer.
+function categoryScene(category,t){
+ const book='<path d="M65 48Q120 30 175 65V150Q120 115 65 135ZM175 65Q230 30 285 48V135Q230 115 175 150Z" fill="#fff0cc" stroke="#806c99" stroke-width="4"/><path d="M520 140l75-95 15 12-75 95-24 9z" fill="#ffd56b"/>';
+ const globe='<circle cx="120" cy="90" r="62" fill="#6bc8ee"/><path d="M75 55l35-18 32 25-14 24-35 8-12 34-22-36zM145 90l40-14-5 40-35 28-12-25z" fill="#78cf92"/><path d="M530 45h80v100h-80z" fill="#f9d58c"/><path d="M545 65h50m-50 20h50m-50 20h35" stroke="#8c6a55" stroke-width="5"/>';
+ const shapes='<circle cx="100" cy="85" r="43" fill="#ffb85f"/><rect x="165" y="65" width="65" height="65" rx="8" fill="#6de0d6"/><path d="M530 135l50-90 50 90z" fill="#f4a4c8"/>';
+ const maths='<path d="M65 140V45l125 95z" fill="#f8d681" stroke="#fff" stroke-width="4"/><path d="M530 40h95v105h-95z" fill="#d8d0ff"/><path d="M545 65h65m-65 25h65m-65 25h65m-43-70v90m22-90v90" stroke="#8b79bc" stroke-width="3"/>';
+ const science='<path d="M95 35h40v55l40 55q5 12-12 12H67q-17 0-12-12l40-55z" fill="#c8e9ff" stroke="#fff" stroke-width="3"/><path d="M76 125h78l18 25H58z" fill="#65d9bb"/><circle cx="575" cy="80" r="45" fill="#e7a4ed"/><ellipse cx="575" cy="80" rx="75" ry="15" fill="none" stroke="#ffe4a1" stroke-width="5" transform="rotate(-20 575 80)"/>';
+ const logic='<path d="M65 45h55q-15 30 15 30t15-30h55v55q30-15 30 15t-30 15v30h-55q15-30-15-30t-15 30H65z" fill="#f7c17e"/><path d="M535 45h90v100h-90z" fill="#d6b9fa"/><path d="M550 60h60v70h-60V80h40v30h-20" fill="none" stroke="#70569d" stroke-width="6"/>';
+ const forest='<path d="M0 145Q140 75 280 145T560 135T720 140V180H0Z" fill="#78a969"/><path d="M100 150V65m510 85V65" stroke="#76543c" stroke-width="12"/><ellipse cx="100" cy="55" rx="65" ry="35" fill="#2e785a"/><ellipse cx="610" cy="55" rx="65" ry="35" fill="#2e785a"/>';
+ const art={animals:forest,colours:shapes,spelling:book,maths:maths,math:maths,knowledge:globe,science:science,logic:logic,mixed:globe,tamil:book}[category]||globe;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180"><defs><linearGradient id="g"><stop stop-color="'+t[1]+'"/><stop offset="1" stop-color="'+t[2]+'"/></linearGradient></defs><rect width="720" height="180" fill="url(#g)"/>'+art+'</svg>');
+}
 function basicQuizVisual(category,question){
  movieVisual(null);
  const themes={animals:["Animals and Nature","#145b49","#86c66a","🌿","🐾"],colours:["Colours and Shapes","#633b98","#e5a85b","🎨","🔷"],spelling:["English Spelling","#234e91","#6cb9dd","📚","✏️"],maths:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],math:["Fun Mathematics","#47328b","#9c83ed","📐","➗"],knowledge:["General Knowledge","#215c79","#76c9b9","🌐","💡"],science:["Science and Space","#20265f","#786cda","🔬","✨"],logic:["Riddles and Logic","#713c75","#d28ab8","🧩","💭"],mixed:["Mixed Knowledge","#285b85","#a57bdb","📚","💡"],tamil:["Tamil Learning","#765024","#e7b76c","📖","✏️"]};
  const t=themes[category]||themes.mixed;
  const el=$("movieScene");el.hidden=false;el.replaceChildren();el.style.background="linear-gradient(145deg,"+t[1]+","+t[2]+")";
  const art=document.createElement("span");art.className="movieScenery";art.setAttribute("aria-hidden","true");art.textContent=t[3]+"　　　　　　　　　"+t[4];
- const title=document.createElement("strong");title.textContent=t[0];el.append(art,title);
+ const title=document.createElement("strong");title.textContent=t[0];el.append(art,title);el.prepend(moviePhoto(categoryScene(category,t),"movieScenePhoto",()=>art.hidden=true));
 }
 function selectedQuestions(){
   if($("quizLanguage").value==="movies"){
