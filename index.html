@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arena | Think. Play. Win.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#20104e,#5934d5,#218edb);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,.18);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+  text-shadow: 0 4px #25134e;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  padding: 20px 0;
+}
+
+.mascot {
+  font-size: 100px;
+  display: inline-block;
+  animation: bounce 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 10px #21114e);
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+}
+
+h1 {
+  font-size: clamp(38px,10vw,65px);
+  margin: 12px 0;
+  font-weight: 1000;
+  text-shadow: 0 6px #291565;
+}
+
+.tagline {
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffdf65;
+}
+
+.description {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #e5dfff;
+}
+
+.menu {
+  display: grid;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.btn {
+  display: block;
+  padding: 19px;
+  border-radius: 17px;
+  text-decoration: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  transition: transform .2s;
+  border: 1px solid #ffffff40;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.btn:active {
+  transform: translateY(5px);
+}
+
+.join {
+  background: linear-gradient(#39e8b2,#09a880);
+  box-shadow: 0 7px #08755c;
+}
+
+.host {
+  background: linear-gradient(#ac82ff,#7543df);
+  box-shadow: 0 7px #49279e;
+}
+
+.solo {
+  background: linear-gradient(#ffc653,#ef901b);
+  box-shadow: 0 7px #ae590b;
+}
+
+.account {
+  background: #ffffff20;
+  box-shadow: 0 6px #ffffff10;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.features span {
+  background: #ffffff18;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 13px;
+}
+
+.particle {
+  position: fixed;
+  bottom: -80px;
+  pointer-events: none;
+  opacity: .18;
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-125vh) rotate(360deg);
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 13px;
+  color: #d9d1ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle,.mascot {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ QUIZ ARENA</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="mascot">🤖</div>
+
+  <h1>QUIZ ARENA</h1>
+
+  <div class="tagline">
+    Think. Play. Win.
+  </div>
+
+  <p class="description">
+    Challenge your friends, test your knowledge,
+    collect points and become the ultimate champion!
+  </p>
+</section>
+
+<nav class="menu">
+
+  <a class="btn join" href="join.html">
+    🎮 Join a Game
+  </a>
+
+  <a class="btn host" href="host.html">
+    👑 Host a Game
+  </a>
+
+  <a class="btn solo" href="game.html">
+    ⚡ Play Solo
+  </a>
+
+  <a class="btn account" href="login.html">
+    👤 Log In / Sign Up
+  </a>
+
+</nav>
+
+<div class="features">
+  <span>🌍 Multiplayer</span>
+  <span>🧠 Learn</span>
+  <span>💰 Steal Points</span>
+  <span>🏆 Compete</span>
+</div>
+
+</main>
+
+<footer>
+  © 2026 Quiz Arena<br>
+  Think. Play. Win.
+</footer>
+
+<script>
+const symbols = ["⚡","⭐","💎","❓","🏆","🎮"];
+
+for(let i=0;i<24;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.textContent=symbols[i%symbols.length];
+  p.style.left=Math.random()*100+"%";
+  p.style.fontSize=(20+Math.random()*40)+"px";
+  p.style.animationDelay=-Math.random()*12+"s";
+  p.style.animationDuration=(10+Math.random()*10)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
