@@ -1,0 +1,9 @@
+{
+  "movieRows": 2764,
+  "uniqueMoviePrompts": 2764,
+  "answerPlacements": 11056,
+  "uniqueAnswerLabels": 4945,
+  "invalidAnswerIndexOrOptionCount": 0,
+  "verifiedImageCoverage": null,
+  "notes": "Structural audit only; correctness, licenses, image relevance and live deployment not verified. English bank is generated dynamically and not counted here."
+}
