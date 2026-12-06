@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arena | Point Heist</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3c4, #c9f5e6);
+  color: #23443d;
+  min-height: 100vh;
+  text-align: center;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 22px;
+}
+h1 {
+  font-size: 40px;
+  color: #19734c;
+  margin-bottom: 5px;
+}
+.panel {
+  background: white;
+  border-radius: 24px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: 0 8px 20px #00000012;
+}
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 6px 0;
+  font-size: 19px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  background: #238b57;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.blue { background: #3869dc; }
+input {
+  width: 100%;
+  padding: 16px;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 6px;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+}
+#roomCode {
+  font-size: 42px;
+  letter-spacing: 6px;
+  font-weight: bold;
+  color: #19734c;
+}
+.player {
+  background: #e8f7ed;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 8px 0;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.answer {
+  min-height: 85px;
+  overflow-wrap: anywhere;
+}
+.answer:nth-child(1) { background: #b93650; }
+.answer:nth-child(2) { background: #3869dc; }
+.answer:nth-child(3) { background: #238b57; }
+.answer:nth-child(4) { background: #925c08; }
+#feedback {
+  font-size: 22px;
+  font-weight: bold;
+  min-height: 28px;
+}
+#message { color: #a63b24; }
+a { color: #19734c; }
+[hidden] { display: none !important; }
+</style>
+<style>.kyy-asset-gallery{margin:20px auto;text-align:center}.kyy-asset-gallery summary{cursor:pointer;font-weight:bold;padding:14px}.kyy-asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px}.kyy-asset-grid figure{margin:0;background:white;border-radius:12px;padding:8px;color:#514078}.kyy-asset-grid img{width:100%;height:85px;object-fit:contain}.kyy-asset-grid figcaption{font-size:12px;text-transform:capitalize}.kyy-integrated-icon{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:6px;border-radius:8px}</style><style>body{background:linear-gradient(135deg,#180b45,#5926c9,#1677db);color:white}h1,a{color:white}.panel{color:#242044}button{background:#7139ed}#roomCode{color:#7139ed}</style></head>
+<body>
+<main>
+<a href="/">← Quiz Arena</a>
+<h1>🏆 Quiz Arena</h1>
+<p>Learn. Play. Explore.</p>
+
+<div id="menu">
+  <section class="panel">
+    <h2>💰 Point Heist</h2>
+    <p>Choose a quiz and compete for points!</p>
+    <button id="soloButton" class="blue">🤖 Solo vs AI</button>
+    <button id="hostButton"> 🎮 Create Game</button>
+  </section>
+
+  <section id="soloSetup" class="panel">
+<h2>🤖 Solo vs AI — Quiz Arena</h2>
+<p><label>Language <select id="quizLanguage"><option value="english">English</option><option value="movies">🎬 Movie World</option></select></label></p>
+<div id="englishSettings" hidden>
+<p><label>Match length <select id="quizLength"><option value="20">20 questions</option><option value="30" selected>30 questions</option><option value="50">50 questions</option></select></label></p>
+<p><label>Quiz Category <select id="quizCategory"><option value="animals">Animals and Nature</option><option value="colours">Colours and Shapes</option><option value="spelling">English Spelling</option><option value="maths">Fun Mathematics</option><option value="knowledge">General Knowledge</option><option value="science">Science and Space</option><option value="logic">Riddles and Logic</option><option value="mixed">Mixed Knowledge Challenge</option></select></label></p>
+<p><label>Age Group <select id="quizAge"><option value="4">Ages 4–6</option><option value="7" selected>Ages 7–9</option><option value="10">Ages 10–12</option></select></label></p>
+</div>
+<div id="movieSettings" hidden><p><label>Movie <select id="movieCategory"><option value="all">All movies</option></select></label></p><p><label>Question difficulty <select id="movieLevel"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label></p><p><label>Additional movies <select id="movieExtra" multiple size="4" aria-label="Additional movies"></select></label></p><p><label>Questions <select id="movieLength"><option>10</option><option>20</option><option>30</option><option>50</option><option>120</option><option value="all">Movie Marathon (all available)</option></select></label></p><p id="movieAvailability" aria-live="polite"></p></div>
+<label>AI Difficulty <select id="soloDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+<p><label>Opponents <select id="soloCount"><option>1</option><option>2</option><option>3</option></select></label></p>
+<button id="soloStart">Start Solo Game</button>
+</section>
+<section class="panel">
+    <h2>🚀 Join a Game</h2>
+    <input id="codeInput"
+      placeholder="000000"
+      maxlength="6"
+      inputmode="numeric"
+      aria-label="Six-digit game code"
+      autocomplete="off">
+    <button id="joinButton" class="blue"> 
+      Join Game
+    </button>
+  </section>
+</div>
+
+<section id="lobby" class="panel" hidden>
+  <h2>🎉 Game Lobby</h2>
+  <p>Share this game code</p>
+  <p id="hostQuizSummary"></p>
+  <div id="roomCode"></div>
+  <p id="role"></p>
+  <h3 id="playerCount"></h3>
+  <div id="players"></div>
+  <p id="waiting">Waiting for explorers...</p>
+  <button id="startButton" hidden> 
+    ▶ Start Game
+  </button>
+</section>
+
+<section id="game" class="panel" hidden>
+  <h2 id="gameTitle">💰 Point Heist</h2>
+  <p id="progress"></p>
+  <h2 id="question"></h2>
+  <div id="answers" class="answers"></div>
+  <p id="feedback" role="status"></p>
+  <h3 id="myScore"></h3>
+  <div id="stealChoices" hidden></div>
+  <p id="answeredCount"></p>
+  <button id="nextButton" hidden>
+    Next Question →
+  </button>
+</section>
+
+<section id="results" class="panel" hidden>
+  <h1>🏆</h1>
+  <h2>Adventure Complete!</h2>
+  <h3 id="winner"></h3>
+  <p>Great work, explorers!</p>
+</section>
+
+<section id="leaderboard" class="panel" hidden>
+  <h2>🏆 Leaderboard</h2>
+  <div id="rankings"></div>
+</section>
+
+<button id="leaveButton" class="blue" hidden>
+  Return to Menu
+</button>
+
+<p id="message" role="status"></p>
+<p>Little Adventures. Deep Roots.</p>
+</main>
+
+<script src="/english-quizzes.js?v=practice5"></script>
+<script src="./movie-questions.js"></script>
+<script>
+
+
+const $ = id => document.getElementById(id);
+for(const movie of new Set((window.KYY_MOVIE_QUESTIONS||[]).map(q=>q.movie))){const o=document.createElement("option");o.value=movie;o.textContent=movie;$("movieCategory").appendChild(o);$("movieExtra").appendChild(o.cloneNode(true));}
+$("quizLanguage").onchange=()=>{const mode=$("quizLanguage").value;$("englishSettings").hidden=mode!=="english";$("movieSettings").hidden=mode!=="movies";$("hostButton").disabled=false;};
+$("quizLanguage").onchange();
+if(new URLSearchParams(location.search).get("mode")==="movies"){$("quizLanguage").value="movies";$("quizLanguage").onchange();}
+function movieSelection(){return [...new Set([$("movieCategory").value,...Array.from($("movieExtra").selectedOptions,o=>o.value)])];}
+function moviePool(){const movies=movieSelection(),level=$("movieLevel").value;return (window.KYY_MOVIE_QUESTIONS||[]).filter(q=>(movies.includes("all")||movies.includes(q.movie))&&(level==="all"||q.level===level));}
+function movieAvailability(){const n=moviePool().length; $("movieAvailability").textContent=n+" questions available for this selection. Games use up to the selected length.";}
+for(const id of ["movieCategory","movieExtra","movieLevel","movieLength"])$(id).addEventListener("change",movieAvailability);movieAvailability();
+function selectedQuestions(){
+  if($("quizLanguage").value==="movies"){
+    const pool=shuffled(moviePool()),limit=$("movieLength").value;
+    return (limit==="all"?pool:pool.slice(0,Number(limit))).map(q=>{const order=shuffled(q.options.map((_,i)=>i));return [q.q,order.map(i=>q.options[i]),order.indexOf(q.answer)];});
+  }
+  if($("quizLanguage").value==="english"){
+    if(!window.EnglishQuizzes)throw new Error("English quizzes could not load. Refresh and try again.");
+    return EnglishQuizzes.getQuestions($("quizCategory").value,Number($("quizAge").value),Number($("quizLength").value));
+  }
+  return shuffled(soloQuestions);
+}
+function shuffled(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+
+const adjectives=["Sunny","Happy","Cosmic","Swift","Golden","Lucky","Clever","Bright","Magic","Little","Rainbow","Super"];
+const animals=["Mango","Panda","Tiger","Koala","Dolphin","Bunny","Otter","Parrot","Turtle","Fox"];
+function randomItem(a){return a[Math.floor(Math.random()*a.length)];}
+function nickname(used){let n;do{n=randomItem(adjectives)+randomItem(animals)+Math.floor(Math.random()*90+10);}while(used.includes(n));return n;}
+function challenge(players,p){const targets=players.filter(t=>t!==p&&t.score>0&&t.secret);if(!targets.length)return null;const target=randomItem(targets);const options=[target.secret];while(options.length<5)options.push(nickname([...players.map(t=>t.secret),...options]));for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}return {target:target.secret,options};}
+
+function chooseNickname(){const a=prompt("Choose a nickname style: "+adjectives.join(", "), "Sunny");if(a===null)return null;const b=prompt("Choose an animal: "+animals.join(", "),"Panda");if(b===null)return null;return (adjectives.find(x=>x.toLowerCase()===a.trim().toLowerCase())||"Sunny")+(animals.find(x=>x.toLowerCase()===b.trim().toLowerCase())||"Panda")+Math.floor(Math.random()*90+10);}
+let solo = null;
+let soloTimer=[];
+let soloClock=null;
+function finishSolo(s){if(solo!==s||s.finished)return;s.finished=true;clearInterval(soloClock);soloTimer.forEach(clearTimeout);showScreen('results');const best=Math.max(...s.players.map(p=>p.score));$('winner').textContent=s.players.filter(p=>p.score===best).map(p=>p.name).join(' & ')+' — 💰 '+best.toLocaleString();}
+function tickSolo(s){if(solo!==s||s.finished)return;const left=Math.max(0,Math.ceil((s.endsAt-Date.now())/1000));if(!left){finishSolo(s);return;}$('progress').textContent='Solo vs AI • Question '+(s.index+1)+(left<=60?' • Final countdown: '+left+'s':' • Point Battle');}
+const soloQuestions = [
+["What is mango in Tamil?",["மாம்பழம்","வாழைப்பழம்","ஆப்பிள்","தேங்காய்"],0],
+["Which letter is the first Tamil vowel?",["இ","உ","அ","எ"],2],
+["What is elephant in Tamil?",["புலி","யானை","நாய்","பூனை"],1],
+["What does அம்மா mean?",["Father","Brother","Sister","Mother"],3],
+["What is water in Tamil?",["தண்ணீர்","பால்","மரம்","பூ"],0],
+["What is cat in Tamil?",["பூனை","நாய்","பால்","மரம்"],0],
+["What is dog in Tamil?",["பால்","நாய்","மரம்","பூ"],1],
+["What is milk in Tamil?",["பூ","மரம்","பால்","மீன்"],2],
+["What is tree in Tamil?",["புலி","பூ","மீன்","மரம்"],3],
+["What is flower in Tamil?",["பூ","மீன்","புலி","வாழைப்பழம்"],0],
+["What is fish in Tamil?",["புலி","மீன்","வாழைப்பழம்","தேங்காய்"],1],
+["What is tiger in Tamil?",["தேங்காய்","வாழைப்பழம்","புலி","வீடு"],2],
+["What is banana in Tamil?",["கல்","தேங்காய்","வீடு","வாழைப்பழம்"],3],
+["What is coconut in Tamil?",["தேங்காய்","வீடு","கல்","சூரியன்"],0],
+["What is house in Tamil?",["கல்","வீடு","சூரியன்","நிலா"],1],
+["What is stone in Tamil?",["நிலா","சூரியன்","கல்","மழை"],2],
+["What is sun in Tamil?",["காற்று","நிலா","மழை","சூரியன்"],3],
+["What is moon in Tamil?",["நிலா","மழை","காற்று","பூனை"],0],
+["What is rain in Tamil?",["காற்று","மழை","பூனை","நாய்"],1],
+["What is wind in Tamil?",["நாய்","பூனை","காற்று","பால்"],2]
+];
+function awardPoints(p,index){
+  let earned=1000;
+  if(index>=6){
+    const roll=Math.random();
+    if(roll<0.001)earned+=1000000;
+    else if(roll<0.004)earned+=500000;
+    else if(roll<0.012)earned+=100000;
+    else if(roll<0.04)earned+=25000;
+    else if(roll<0.12)earned+=5000;
+    else if(roll<0.135)earned+=p.score*2;
+    else if(roll<0.17)earned+=p.score;
+  }
+  earned=Math.min(earned,Math.max(0,1000000000000-p.score));
+  p.score+=earned;return earned;
+}
+function stealRate(){const r=Math.random();return r<0.65?0.1:r<0.95?0.25:0.5;}
+function transferPoints(p,t,rate){const n=Math.min(Math.floor(t.score*rate),Math.max(0,1000000000000-p.score));t.score-=n;p.score+=n;return n;}
+function firstSteal(total){const earliest=Math.min(6,Math.max(2,Math.floor(total*0.5)));const latest=Math.max(earliest,Math.min(10,total-1,Math.floor(total*0.75)));return earliest+Math.floor(Math.random()*(latest-earliest+1));}
+function unlockSteal(p,index,total){
+  if(index<p.nextSteal || (index<total-1 && Math.random()>=0.45))return false;
+  p.nextSteal=index+2+Math.floor(Math.random()*3);
+  return true;
+}
+
+function soloRank(){
+  renderPlayers($("rankings"), [...solo.players].sort((a,b)=>b.score-a.score),true);
+  $("myScore").textContent="Your points: "+solo.players[0].score;
+}
+function soloRound(){
+  const s=solo;
+  if(!s)return;
+  if(s.finished||Date.now()>=s.endsAt){finishSolo(s);return;}
+  if(s.index>0&&s.index%s.questions.length===0){if(s.movieMode){finishSolo(s);return;}s.questions=shuffled(s.questions);}
+  const q=s.questions[s.index%s.questions.length];
+  $("gameTitle").textContent=s.title;
+  s.botNotice="";s.hack=null;s.answered=false;s.claimed=false;s.ready=false;s.canSteal=false;
+  showScreen("game");
+  tickSolo(s);
+  $("question").textContent=q[0];
+  $("feedback").textContent="";
+  $("answeredCount").textContent="AI opponents are thinking…";
+  $("stealChoices").hidden=true;
+  $("stealChoices").replaceChildren();
+  $("nextButton").hidden=true;
+  $("answers").replaceChildren();
+  q[1].forEach((option,i)=>{
+    const b=document.createElement("button");b.className="answer";b.textContent=option;
+    b.onclick=()=>{
+      if(solo!==s||s.finished||s.answered)return;
+      s.answered=true;s.correct=i===q[2];
+      let earned=0;if(s.correct){earned=awardPoints(s.players[0],s.index); }
+      $("feedback").textContent=s.correct?"Correct! +"+earned.toLocaleString()+" points":"Keep trying!";
+      document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+      soloRank();soloReward();
+    };
+    $("answers").appendChild(b);
+  });
+  soloRank();
+  const round=s.index;
+  let completed=0;
+  const bots=s.players.slice(1);
+  soloTimer=bots.map(p=>setTimeout(()=>{
+    if(solo!==s||s.finished||s.index!==round)return;
+      if(Math.random()<s.accuracy){
+        awardPoints(p,s.index);
+        const targets=s.players.filter(t=>t!==p&&t.score>0);
+        if(s.index>=p.nextSteal&&targets.length){p.nextSteal=s.index+4+Math.floor(Math.random()*5);if(Math.random()<0.55){
+          const t=targets.sort((a,b)=>b.score-a.score)[0];const n=transferPoints(p,t,stealRate());s.botNotice=p.name+" stole "+n.toLocaleString()+" points from "+t.name;
+        }}
+      }
+    completed++;
+    s.ready=completed===bots.length;
+    $("answeredCount").textContent=completed+" / "+bots.length+" AI opponents answered";
+    soloRank();soloReward();
+  },Math.round(s.delay*(0.45+Math.random()*1.5))));
+}
+function soloReward(){
+  const s=solo;if(!s||s.finished||!s.ready||!s.answered)return;
+  if(s.botNotice)$("answeredCount").textContent=s.botNotice;
+  if(s.correct&&!s.claimed&&!s.hack&&s.index>=s.players[0].nextSteal&&s.players.slice(1).some(p=>p.score>0)){s.canSteal=true;s.rate=stealRate();s.players[0].nextSteal=s.index+4+Math.floor(Math.random()*5);}
+  const panel=$("stealChoices");panel.replaceChildren();
+  if(s.canSteal&&!s.claimed&&!s.hack)s.hack=challenge(s.players,s.players[0]);
+  panel.hidden=!s.hack||s.claimed;
+  if(!panel.hidden){
+    const title=document.createElement("h3");title.textContent="Mystery Hack — guess the secret nickname to steal "+Math.round(s.rate*100)+"%";panel.appendChild(title);
+    for(const guess of s.hack.options){
+      const b=document.createElement("button");b.textContent=guess;
+      b.onclick=()=>{if(solo!==s||s.finished||s.claimed)return;s.claimed=true;
+        const target=s.players.find(p=>p.secret===s.hack.target);
+        const correct=guess===s.hack.target;
+        const n=correct?transferPoints(s.players[0],target,s.rate):0;
+        $("feedback").textContent=correct?"Correct hack! +"+n.toLocaleString():"Wrong nickname! Opportunity lost.";
+        soloRank();soloReward();
+      };panel.appendChild(b);
+    }
+  }
+  $("nextButton").hidden=!panel.hidden;$("nextButton").textContent="Next →";
+}
+$("soloButton").onclick=()=>{if(busy)return; $("soloSetup").hidden=false; $("soloSetup").scrollIntoView({block:"center"});};
+  $("soloStart").onclick=()=>{
+    let questions;
+    try{questions=selectedQuestions();if(!questions.length)throw new Error("No questions available.");}catch(e){message(e.message);return;}
+    const secret=chooseNickname();if(!secret)return;
+    const d=$("soloDifficulty").value;
+    solo={questions,movieMode:$("quizLanguage").value==="movies",title:$('quizLanguage').value==='movies'?'🎬 Movie World':$('quizLanguage').value==='english'?EnglishQuizzes.categories[$('quizCategory').value]:'💰 Point Heist',index:0,accuracy:{Easy:.45,Medium:.7,Hard:.9}[d],delay:{Easy:3500,Medium:2200,Hard:1000}[d],players:[{name:"You",score:0},...Array.from({length:Number($("soloCount").value)},(_,i)=>({name:"AI Explorer "+(i+1),score:0}))]};
+    solo.players[0].secret=secret;
+    solo.players.slice(1).forEach(p=>p.secret=nickname(solo.players.map(t=>t.secret)));
+    solo.players.forEach(p=>p.nextSteal=6+Math.floor(Math.random()*5));
+    solo.endsAt=Date.now()+(300+Math.floor(Math.random()*301))*1000;
+    clearInterval(soloClock);const session=solo;soloClock=setInterval(()=>tickSolo(session),250);
+    message("Your secret nickname: "+secret);
+    soloRound();
+  };
+let code = "";
+let host = "";
+let playerId = "";
+let playerName = "";
+let questionIndex = -1;
+let answered = false;
+let busy = false;
+let timer = null;
+let generation = 0;
+let score = 0;
+let stealIndex = -1;
+let hackOptions=[];
+let hackRewardLabel="";
+function mysteryRewardLabel(fixed, rate) {
+  if (Number.isSafeInteger(fixed) && fixed > 0) return "up to " + fixed.toLocaleString() + " points";
+  if ([0.1, 0.25, 0.5].includes(rate)) return Math.round(rate * 100) + "% of the opponent's points";
+  return "points";
+}
+let latestPlayers = [];
+
+async function api(path, method = "GET", body) {
+  const options = {
+    method,
+    cache: "no-store"
+  };
+
+  if (body !== undefined) {
+    options.headers = {
+      "Content-Type": "application/json"
+    };
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(path, options);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Please try again");
+  }
+
+  return data;
+}
+
+function roomApi(action, method = "GET", body) {
+  return api(
+    "/arena-api/room/" + code + "/" + action,
+    method,
+    body
+  );
+}
+
+function message(text) {
+  $("message").textContent = text;
+}
+
+function setBusy(value) {
+  busy = value;
+  renderSteal();
+  $("hostButton").disabled = value;
+  $("joinButton").disabled = value;
+  $("startButton").disabled = value;
+  $("nextButton").disabled = value;
+
+  document.querySelectorAll(".answer").forEach(b => {
+    b.disabled = value || answered;
+  });
+}
+
+function showScreen(screen) {
+  ["menu", "lobby", "game", "results"].forEach(id => {
+    $(id).hidden = id !== screen;
+  });
+
+  $("leaveButton").hidden = screen === "menu";
+  $("leaderboard").hidden =
+    screen !== "game" && screen !== "results";
+}
+
+function renderPlayers(container, players, ranked) {
+  container.replaceChildren();
+
+  players.forEach((p, i) => {
+    const div = document.createElement("div");
+    div.className = "player";
+    div.textContent = ranked
+      ? (i + 1) + ". " + p.name + " — 💰 " + p.score.toLocaleString()
+      : "🌟 " + p.name;
+
+    container.appendChild(div);
+  });
+}
+
+function renderSteal() {
+  const panel = $("stealChoices");
+  panel.replaceChildren();
+  panel.hidden = stealIndex !== questionIndex || stealIndex < 0 || !!host;
+  if (panel.hidden) return;
+  const title = document.createElement("p");
+  title.textContent = "Mystery Hack — guess the secret nickname to steal " + hackRewardLabel + "!";
+  panel.appendChild(title);
+  for (const guess of hackOptions) {
+    const b = document.createElement("button");
+    b.textContent = guess;
+    b.disabled = busy;
+    b.onclick = () => run(async () => {
+      const index = questionIndex;
+      const data = await roomApi("steal", "POST", {playerId, questionIndex: index, guess});
+      stealIndex = -1;
+      if (questionIndex === index) {
+        score = data.score;
+        $("feedback").textContent = data.correct?"Correct hack! +"+data.stolen.toLocaleString():"Wrong nickname! Opportunity lost.";
+        $("myScore").textContent = "Your points: " + score.toLocaleString();
+      }
+      renderSteal();
+    });
+    panel.appendChild(b);
+  }
+}
+
+function enterRoom(newCode) {
+  stealIndex = -1;
+  latestPlayers = [];
+  renderSteal();
+  code = newCode;
+  questionIndex = -1;
+  answered = false;
+  score = 0;
+  generation++;
+  $("roomCode").textContent = code;
+  $("role").textContent = host
+    ? "You are the host"
+    : "Welcome, " + playerName;
+
+  $("startButton").hidden = !host;
+  showScreen("lobby");
+  refreshRoom(generation);
+}
+
+async function refreshRoom(session) {
+  if (!code || session !== generation) return;
+
+  try {
+    const data = await roomApi("state");
+
+    if (session !== generation) return;
+
+    if (data.status === "waiting") {
+      showScreen("lobby");
+
+      $("playerCount").textContent =
+        data.players.length + " Players";
+
+      renderPlayers($("players"), data.players, false);
+
+      $("startButton").hidden = !host;
+      $("startButton").disabled =
+        busy || !data.players.length;
+    }
+
+    latestPlayers = data.players;
+    if (data.status === "playing") {
+      $("gameTitle").textContent=data.category==="movies"?"🎬 Movie World":"💰 Point Heist";
+      showScreen("game");
+
+      $("progress").textContent =
+        "Question " + (data.questionIndex + 1) +
+        " of " + data.totalQuestions + (Number.isInteger(data.finalSeconds) ? " • Final countdown: " + data.finalSeconds + "s" : "");
+
+      $("question").textContent =
+        data.question.question;
+
+      if (questionIndex !== data.questionIndex) {
+        questionIndex = data.questionIndex;
+        answered = false;
+        $("feedback").textContent = "";
+        $("answers").replaceChildren();
+
+        if (!host) {
+          data.question.options.forEach((option, i) => {
+            const button = document.createElement("button");
+            button.className = "answer";
+            button.textContent = option;
+            button.disabled = busy;
+            button.onclick = () => submitAnswer(i);
+            $("answers").appendChild(button);
+          });
+        } else {
+          data.question.options.forEach(option => {
+            const div = document.createElement("div");
+            div.className = "player";
+            div.textContent = option;
+            $("answers").appendChild(div);
+          });
+        }
+      }
+
+      renderSteal();
+      const me = data.players.find(
+        p => p.name === playerName
+      );
+
+      if (me) {
+        score = me.score;
+        if (me.answered) answered = true;
+      }
+
+      $("myScore").textContent = host
+        ? "You are hosting"
+        : "Your points: " + score;
+
+      $("answeredCount").textContent =
+        data.players.filter(p => p.answered).length +
+        " / " + data.players.length + " answered";
+
+      $("nextButton").hidden = !host;
+      $("nextButton").textContent =
+        questionIndex + 1 === data.totalQuestions
+        ? "Show Results 🏆"
+        : "Next Question →";
+
+      document.querySelectorAll(".answer").forEach(b => {
+        b.disabled = busy || answered;
+      });
+    }
+
+    renderPlayers($("rankings"), data.players, true);
+
+    if (data.status === "finished") {
+      showScreen("results");
+
+      const best = data.players[0]?.score;
+      const winners = data.players
+        .filter(p => p.score === best)
+        .map(p => p.name);
+
+      $("winner").textContent =
+        winners.join(" & ") + " — 💰 " + best;
+
+      return;
+    }
+
+  } catch (error) {
+    if (session === generation) {
+      message(error.message);
+    }
+  }
+
+  if (code && session === generation) {
+    timer = setTimeout(() => refreshRoom(session), 3000);
+  }
+}
+
+async function run(action) {
+  if (busy) return;
+
+  setBusy(true);
+  message("");
+
+  try {
+    await action();
+  } catch (error) {
+    message(error.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+$("hostButton").onclick = () => run(async () => {
+  const data = await api("/arena-api/create", "POST");
+  host = data.host;
+  $("hostQuizSummary").textContent = $("quizLanguage").value==="movies" ? "Movie World • "+$("movieCategory").selectedOptions[0].textContent+" • "+$("movieLevel").selectedOptions[0].textContent : $("quizLanguage").value==="english" ? "English • "+$("quizCategory").selectedOptions[0].textContent+" • "+$("quizAge").selectedOptions[0].textContent : "Tamil quiz";
+  playerId = "";
+  playerName = "";
+  enterRoom(data.code);
+});
+
+$("joinButton").onclick = () => run(async () => {
+  const entered = $("codeInput").value.trim();
+
+  if (!/^\d{6}$/.test(entered)) {
+    throw new Error("Enter a six-digit game code.");
+  }
+
+  const secret=chooseNickname();if(!secret)return;
+  const data = await api(
+    "/arena-api/room/" + entered + "/join", "POST",{nickname:secret}
+  );
+
+  host = "";
+  $("hostQuizSummary").textContent = "";
+  playerId = data.player.id;
+  playerName = data.player.name;
+  enterRoom(entered);
+  message("Your secret nickname: "+secret);
+});
+
+$("startButton").onclick = () => run(async () => {
+  await roomApi("start", "POST", { host, category: $("quizLanguage").value==="movies"?"movies":$("quizLanguage").value==="english"?$("quizCategory").value:"tamil", movie:$("movieCategory").value, movies:movieSelection(), length:$("movieLength").value, level:$("movieLevel").value, age: ({"4":"4-6","7":"7-9","10":"10-12"})[$("quizAge").value] });
+});
+
+$("nextButton").onclick = () => { if(solo){if(!solo.finished&&solo.ready&&solo.answered&&$("stealChoices").hidden){solo.index++;soloRound();}return;} return run(async () => {
+  await roomApi("next", "POST", {
+    host,
+    questionIndex
+  });
+}); };
+
+async function submitAnswer(answer) {
+  if (answered || busy) return;
+
+  const index = questionIndex;
+
+  await run(async () => {
+    const data = await roomApi("answer", "POST", {
+      playerId,
+      questionIndex: index,
+      answer
+    });
+
+    if (questionIndex !== index) return;
+
+    answered = true;
+    score = data.score;
+    hackOptions=data.options||[];
+    hackRewardLabel=mysteryRewardLabel(data.stealFixed,data.stealRate);
+    stealIndex = data.canSteal ? index : -1;
+    renderSteal();
+
+    $("feedback").textContent = data.correct
+      ? "🎉 Correct! +"+Number(data.earned||0).toLocaleString()+" points"
+      : "Keep trying! 🌟";
+
+    $("myScore").textContent =
+      "Your points: " + score;
+  });
+}
+
+$("leaveButton").onclick = () => {
+  if (busy) return;
+
+  clearTimeout(timer);
+  clearInterval(soloClock);soloTimer.forEach(clearTimeout);soloTimer=[]; solo=null;
+  generation++;
+  code = "";
+  host = "";
+  playerId = "";
+  playerName = "";
+  questionIndex = -1;
+  answered = false;
+  message("");
+  showScreen("menu");
+};
+</script>
+</body>
+</html>
